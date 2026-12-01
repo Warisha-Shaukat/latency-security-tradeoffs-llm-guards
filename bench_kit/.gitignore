@@ -1,0 +1,9 @@
+# The repository root ignores *.log; the benchmark and check logs are part of the evidence here.
+!*.log
+# Regenerable with bench/export_onnx.py (see docs/HANDOFF.md). Only the default INT8 model and tokenizer are kept.
+models/minilm_fp32.onnx
+models/minilm_int8_perchannel.onnx
+# local scratch
+.venv/
+_g.txt
+_t.txt

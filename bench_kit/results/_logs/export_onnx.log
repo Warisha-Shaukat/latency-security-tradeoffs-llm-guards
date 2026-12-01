@@ -1,0 +1,41 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 47/103 [00:00<00:00, 465.30it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 715.35it/s]
+/kit/bench/export_onnx.py:75: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(Wrapper(hf), args, str(fp32), dynamo=False, **kw)
+/usr/local/lib/python3.10/site-packages/transformers/masking_utils.py:208: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (padding_length := kv_length + kv_offset - attention_mask.shape[-1]) > 0:
+/usr/local/lib/python3.10/site-packages/transformers/integrations/sdpa_attention.py:136: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  is_causal = q_length > 1 and attention_mask is None and is_causal
+/usr/local/lib/python3.10/site-packages/torch/onnx/_internal/torchscript_exporter/symbolic_opset11.py:955: UserWarning: Exporting aten::index operator of advanced indexing in opset 17 is achieved by combination of multiple ONNX operators, including Reshape, Transpose, Concat, and Gather. If indices include negative values, the exported graph will produce incorrect results.
+  return opset9.index(g, self, index)
+{
+  "exporter": "torch.onnx.export(dynamo=False)",
+  "opset": 17,
+  "max_seq_length": 256,
+  "quantization": {
+    "function": "onnxruntime.quantization.quantize_dynamic",
+    "weight_type": "QInt8",
+    "per_channel": false
+  },
+  "fp32_vs_torch_max_abs_token_diff_on_sample": 1.2440935373306274,
+  "files": {
+    "minilm_fp32.onnx": {
+      "bytes": 90369681,
+      "sha256": "0253f431f99a58d09353fec1a00ce8ee4cd19056a3a11e1c30db2f85e99efd4d"
+    },
+    "minilm_int8.onnx": {
+      "bytes": 22807238,
+      "sha256": "dc6553d52f7c9e50b9931b2c69c6ab8323abd6df5bfce73cb3b0f40340f8bbea"
+    },
+    "tokenizer.json": {
+      "bytes": 711661,
+      "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+    }
+  },
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.23.2",
+    "numpy": "2.2.6"
+  }
+}

@@ -1,0 +1,7 @@
+# DEVELOPMENT image for Phase 2: the baseline image plus the ONNX tools (export, quantization, runtime).
+# Build:  docker build -f Dockerfile.bqg-dev -t ragbench-bqg-dev .      (needs ragbench:latest)
+# Keeps torch on purpose, so the baseline and BQG can be compared in one process.
+# The final torch-free BQG image is a Phase 3 deliverable.
+FROM ragbench:latest
+ENV PIP_DEFAULT_TIMEOUT=300 PIP_RETRIES=10
+RUN pip install onnxruntime==1.23.2 onnx==1.23.2 onnxscript==0.7.2

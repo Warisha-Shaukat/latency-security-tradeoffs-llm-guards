@@ -1,0 +1,3 @@
+# keep shell scripts runnable in Git Bash after a Windows checkout
+*.sh text eol=lf
+*.onnx binary

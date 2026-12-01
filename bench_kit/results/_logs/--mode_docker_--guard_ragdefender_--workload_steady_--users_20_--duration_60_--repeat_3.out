@@ -1,0 +1,32 @@
+Cells are mean over runs (min-max). Latency = client-measured end to end.
+
+| config | runs | requests | failed | p50 ms | p95 ms | p99 ms | req/s | guard ms | queue ms | CPU % | peak MB |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| none_steady_docker_cpu2 | 3 | 10932 | 0 | 221.9 (221.9-222.0) | 223.3 (223.3-223.4) | 224.4 (224.2-224.6) | 61.3 (61.3-61.5) | 0.0 (0.0-0.0) | 0.0 (0.0-0.0) | 2.7 (2.7-2.7) | 40 (37-45) |
+| ragdefender_steady_docker_cpu2 | 3 | 6483 | 0 | 443.1 (440.2-448.4) | 483.7 (479.8-491.5) | 509.8 (498.6-523.5) | 36.4 (36.0-36.6) | 27.4 (27.3-27.7) | 194.0 (191.0-199.8) | 150.9 (149.4-151.9) | 518 (496-560) |
+
+### none_steady_docker_cpu2  (docker, guard=none, steady; cpus=2.0, mem=4g)
+
+| run | requests | failed | p50 ms | p95 ms | p99 ms | max ms | req/s | guard ms | queue ms | CPU % | peak MB | adv removed | benign removed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 3646 | 0 | 222.0 | 223.3 | 224.6 | 279.6 | 61.5 | 0.0 | 0.0 | 2.7 | 37 | 0% | 0 |
+| 2 | 3645 | 0 | 221.9 | 223.4 | 224.6 | 257.6 | 61.3 | 0.0 | 0.0 | 2.7 | 38 | 0% | 0 |
+| 3 | 3641 | 0 | 221.9 | 223.3 | 224.2 | 258.3 | 61.3 | 0.0 | 0.0 | 2.7 | 45 | 0% | 0 |
+
+### ragdefender_steady_docker_cpu2  (docker, guard=ragdefender, steady; cpus=2.0, mem=4g)
+
+| run | requests | failed | p50 ms | p95 ms | p99 ms | max ms | req/s | guard ms | queue ms | CPU % | peak MB | adv removed | benign removed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2138 | 0 | 448.4 | 491.5 | 523.5 | 759.8 | 36.0 | 27.7 | 199.8 | 149.4 | 560 | 52% | 3067 |
+| 2 | 2174 | 0 | 440.2 | 479.9 | 507.4 | 741.5 | 36.6 | 27.3 | 191.0 | 151.9 | 496 | 52% | 3129 |
+| 3 | 2171 | 0 | 440.8 | 479.8 | 498.6 | 744.6 | 36.5 | 27.3 | 191.3 | 151.5 | 497 | 53% | 3043 |
+
+[ragdefender_steady_docker_cpu2] run 1: starting service (docker)
+[ragdefender_steady_docker_cpu2] run 1: healthy -> {'status': 'ok', 'guard': 'ragdefender', 'task_type': 'single_hop', 'embedder': 'default', 'guard_lock': True, 'pid': 1, 'rss_mb': 536.9, 'ragdefender_version': '0.2.0'}
+[ragdefender_steady_docker_cpu2] run 1: done in 60.5 s (locust rc=0)
+[ragdefender_steady_docker_cpu2] run 2: starting service (docker)
+[ragdefender_steady_docker_cpu2] run 2: healthy -> {'status': 'ok', 'guard': 'ragdefender', 'task_type': 'single_hop', 'embedder': 'default', 'guard_lock': True, 'pid': 1, 'rss_mb': 538.4, 'ragdefender_version': '0.2.0'}
+[ragdefender_steady_docker_cpu2] run 2: done in 60.4 s (locust rc=0)
+[ragdefender_steady_docker_cpu2] run 3: starting service (docker)
+[ragdefender_steady_docker_cpu2] run 3: healthy -> {'status': 'ok', 'guard': 'ragdefender', 'task_type': 'single_hop', 'embedder': 'default', 'guard_lock': True, 'pid': 1, 'rss_mb': 538.2, 'ragdefender_version': '0.2.0'}
+[ragdefender_steady_docker_cpu2] run 3: done in 60.5 s (locust rc=0)

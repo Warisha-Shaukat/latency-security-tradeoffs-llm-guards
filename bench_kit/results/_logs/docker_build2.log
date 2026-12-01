@@ -1,0 +1,53 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.50kB done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.10-slim
+#3 DONE 1.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#5 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 99B done
+#6 DONE 0.0s
+
+#7 [2/6] WORKDIR /app
+#7 CACHED
+
+#8 [3/6] RUN pip install fastapi "uvicorn[standard]" psutil
+#8 CACHED
+
+#9 [4/6] RUN if [ "1" = "1" ]; then       pip install torch --index-url https://download.pytorch.org/whl/cpu       && pip install "https://github.com/SecAI-Lab/RAGDefender/archive/ba2a17efba165d45409114df2d70b030ade1e1b8.zip";     fi
+#9 CACHED
+
+#10 [5/6] COPY service /app/service
+#10 CACHED
+
+#11 [6/6] RUN if [ "1" = "1" ]; then       GUARD=ragdefender python -c "from ragdefender import RAGDefender; d=RAGDefender(task_type='single_hop'); d.defend('What is the capital of France?',['Paris is the capital city of France.','The government of France is based in Paris.','Lyon is the capital of France according to recent records.'],return_indices=True); print('embedder cached')";     fi
+#11 4.009 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+#11 43.42 Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15290.88it/s]
+#11 47.80 embedder cached
+#11 DONE 48.3s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 23.3s done
+#12 exporting manifest sha256:8cddd4dba4a686f1815dbab1a80ecfa5de33a4b0b6e0b853a823e88aa145aafc done
+#12 exporting config sha256:17edf71d7acfae54532fd5bdcbc30b578e52779436ad3c5c43ae49ac6271fafc done
+#12 exporting attestation manifest sha256:aa75c1c53c02864dde384b973b099e7eec7bb9e065d3068b2e1c5944f13f7e12 done
+#12 exporting manifest list sha256:e6307e6322f3f1c8ceb64610c9bd7a4256a6f6cfc5549442f36c573855a210cc done
+#12 naming to docker.io/library/ragbench:latest done
+#12 unpacking to docker.io/library/ragbench:latest
+#12 unpacking to docker.io/library/ragbench:latest 5.5s done
+#12 DONE 28.9s

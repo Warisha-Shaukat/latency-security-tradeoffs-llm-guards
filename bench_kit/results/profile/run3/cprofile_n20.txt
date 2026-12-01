@@ -1,0 +1,81 @@
+         4296577 function calls (3764049 primitive calls) in 20.303 seconds
+
+   Ordered by: cumulative time
+   List reduced from 852 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    0.002    0.000   20.312    0.102 /kit/bench/profile_guard.py:101(call)
+      200    0.007    0.000   20.278    0.101 /usr/local/lib/python3.10/site-packages/ragdefender/defender.py:102(defend)
+  600/200    0.091    0.000   18.706    0.094 /usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py:120(decorate_context)
+      200    0.002    0.000   18.696    0.093 /usr/local/lib/python3.10/site-packages/sentence_transformers/util/decorators.py:34(wrapper)
+      200    0.006    0.000   18.695    0.093 /usr/local/lib/python3.10/site-packages/sentence_transformers/sentence_transformer/model.py:767(encode)
+      200    0.012    0.000   18.583    0.093 /usr/local/lib/python3.10/site-packages/sentence_transformers/sentence_transformer/model.py:934(_inference)
+23200/200    0.079    0.000   17.441    0.087 /usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py:1779(_wrapped_call_impl)
+23200/200    0.146    0.000   17.441    0.087 /usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py:1787(_call_impl)
+      200    0.005    0.000   17.438    0.087 /usr/local/lib/python3.10/site-packages/sentence_transformers/base/model.py:627(forward)
+      200    0.008    0.000   17.358    0.087 /usr/local/lib/python3.10/site-packages/sentence_transformers/base/modules/transformer.py:1636(forward)
+      200    0.003    0.000   17.340    0.087 /usr/local/lib/python3.10/site-packages/transformers/utils/generic.py:1019(wrapper)
+      200    0.020    0.000   17.331    0.087 /usr/local/lib/python3.10/site-packages/transformers/utils/output_capturing.py:250(wrapper)
+      200    0.006    0.000   17.299    0.086 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:620(forward)
+      200    0.013    0.000   16.902    0.085 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:425(forward)
+     1200    0.008    0.000   16.864    0.014 /usr/local/lib/python3.10/site-packages/transformers/modeling_layers.py:82(__call__)
+     1200    0.015    0.000   16.843    0.014 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:374(forward)
+     7400    0.043    0.000   13.861    0.002 /usr/local/lib/python3.10/site-packages/torch/nn/modules/linear.py:130(forward)
+     7400   13.809    0.002   13.809    0.002 {built-in method torch._C._nn.linear}
+     1200    0.013    0.000   10.666    0.009 /usr/local/lib/python3.10/site-packages/transformers/pytorch_utils.py:124(apply_chunking_to_forward)
+     1200    0.016    0.000   10.515    0.009 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:413(feed_forward_chunk)
+     1200    0.015    0.000    6.150    0.005 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:304(forward)
+     1200    0.029    0.000    5.643    0.005 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:334(forward)
+     1200    0.157    0.000    4.816    0.004 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:347(forward)
+     1200    0.080    0.000    4.637    0.004 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:164(forward)
+     1200    0.110    0.000    1.464    0.001 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:289(forward)
+      200    0.012    0.000    1.348    0.007 /usr/local/lib/python3.10/site-packages/ragdefender/grouping/clustering.py:28(estimate_n_adv)
+      200    0.018    0.000    1.095    0.005 /usr/local/lib/python3.10/site-packages/ragdefender/grouping/clustering.py:53(_n_tfidf)
+     1200    0.006    0.000    0.939    0.001 /usr/local/lib/python3.10/site-packages/transformers/activations.py:88(forward)
+     1200    0.934    0.001    0.934    0.001 {built-in method torch._C._nn.gelu}
+     1200    0.031    0.000    0.782    0.001 /usr/local/lib/python3.10/site-packages/transformers/integrations/sdpa_attention.py:80(sdpa_attention_forward)
+     1200    0.722    0.001    0.722    0.001 {built-in method torch._C._nn.scaled_dot_product_attention}
+      600    0.006    0.000    0.677    0.001 /usr/local/lib/python3.10/site-packages/sklearn/base.py:1348(wrapper)
+      200    0.002    0.000    0.548    0.003 /usr/local/lib/python3.10/site-packages/sentence_transformers/base/model.py:660(preprocess)
+      200    0.002    0.000    0.540    0.003 /usr/local/lib/python3.10/site-packages/sklearn/feature_extraction/text.py:2079(fit_transform)
+      200    0.007    0.000    0.508    0.003 /usr/local/lib/python3.10/site-packages/sentence_transformers/base/modules/transformer.py:1274(preprocess)
+      200    0.001    0.000    0.454    0.002 /usr/local/lib/python3.10/site-packages/sentence_transformers/base/modules/transformer.py:1785(_call_processor)
+      200    0.002    0.000    0.453    0.002 /usr/local/lib/python3.10/site-packages/sentence_transformers/base/modules/transformer.py:1877(_call_single_modality_processor)
+      200    0.006    0.000    0.451    0.002 /usr/local/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:2431(__call__)
+      200    0.007    0.000    0.434    0.002 /usr/local/lib/python3.10/site-packages/transformers/tokenization_utils_tokenizers.py:970(_encode_plus)
+     2600    0.018    0.000    0.317    0.000 /usr/local/lib/python3.10/site-packages/torch/nn/modules/normalization.py:227(forward)
+
+
+         4296577 function calls (3764049 primitive calls) in 20.303 seconds
+
+   Ordered by: internal time
+   List reduced from 852 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     7400   13.809    0.002   13.809    0.002 {built-in method torch._C._nn.linear}
+     1200    0.934    0.001    0.934    0.001 {built-in method torch._C._nn.gelu}
+     1200    0.722    0.001    0.722    0.001 {built-in method torch._C._nn.scaled_dot_product_attention}
+     2600    0.262    0.000    0.262    0.000 {built-in method torch.layer_norm}
+      200    0.192    0.001    0.192    0.001 {method 'encode_batch' of 'tokenizers.Tokenizer' objects}
+     1200    0.157    0.000    4.816    0.004 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:347(forward)
+427600/52000    0.146    0.000    0.156    0.000 /usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py:2845(named_modules)
+23200/200    0.146    0.000   17.441    0.087 /usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py:1787(_call_impl)
+749624/700024    0.126    0.000    0.208    0.000 {built-in method builtins.isinstance}
+      200    0.112    0.001    0.206    0.001 /usr/local/lib/python3.10/site-packages/ragdefender/similarity.py:23(top_similar_pairs)
+     1200    0.110    0.000    1.464    0.001 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:289(forward)
+      600    0.093    0.000    0.093    0.000 {built-in method torch.embedding}
+  600/200    0.091    0.000   18.706    0.094 /usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py:120(decorate_context)
+12600/600    0.088    0.000    0.139    0.000 /usr/local/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:89(flatten)
+      200    0.087    0.000    0.253    0.001 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:68(forward)
+    44600    0.081    0.000    0.081    0.000 /usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py:1959(__getattr__)
+     1200    0.080    0.000    4.637    0.004 /usr/local/lib/python3.10/site-packages/transformers/models/bert/modeling_bert.py:164(forward)
+23200/200    0.079    0.000   17.441    0.087 /usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py:1779(_wrapped_call_impl)
+      600    0.050    0.000    0.050    0.000 {built-in method torch.tensor}
+    21800    0.049    0.000    0.248    0.000 /usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py:2650(_named_members)
+    24800    0.049    0.000    0.125    0.000 /usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py:1976(__setattr__)
+     2000    0.045    0.000    0.130    0.000 /usr/local/lib/python3.10/inspect.py:2280(_signature_from_function)
+     7400    0.043    0.000   13.861    0.002 /usr/local/lib/python3.10/site-packages/torch/nn/modules/linear.py:130(forward)
+      200    0.042    0.000    0.085    0.000 /usr/local/lib/python3.10/site-packages/sklearn/feature_extraction/text.py:376(_check_stop_words_consistency)
+24800/200    0.041    0.000    0.219    0.001 /usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py:2894(train)
+
+

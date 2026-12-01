@@ -1,0 +1,86 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 56/103 [00:00<00:00, 557.28it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 880.59it/s]
+/kit/bench/export_onnx.py:85: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(Wrapper(hf), args, str(fp32), dynamo=True, dynamic_shapes=shapes,
+W1201 20:17:28.801000 1 site-packages/torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+W1201 20:17:30.699000 1 site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W1201 20:17:30.703000 1 site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W1201 20:17:30.705000 1 site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W1201 20:17:30.707000 1 site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+[torch.onnx] Obtain model graph for `Wrapper([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `Wrapper([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+/usr/local/lib/python3.10/site-packages/torch/onnx/_internal/exporter/_onnx_program.py:486: UserWarning: # The axis name: batch will not be used, since it shares the same shape constraints with another axis: batch.
+  rename_mapping = _dynamic_shapes.create_rename_mapping(
+/usr/local/lib/python3.10/site-packages/torch/onnx/_internal/exporter/_onnx_program.py:486: UserWarning: # The axis name: seq will not be used, since it shares the same shape constraints with another axis: seq.
+  rename_mapping = _dynamic_shapes.create_rename_mapping(
+{
+  "exporter": "torch.onnx.export(dynamo=True)",
+  "opset": 17,
+  "max_seq_length": 256,
+  "quantization": {
+    "function": "onnxruntime.quantization.quantize_dynamic",
+    "weight_type": "QInt8",
+    "per_channel": false
+  },
+  "attention_implementation": "eager",
+  "fp32_vs_torch_max_abs_token_diff": 4.410743713378906e-06,
+  "fp32_vs_torch_checks": [
+    {
+      "batch": 1,
+      "seq": 3,
+      "max_abs_token_diff": 2.9802322387695312e-06
+    },
+    {
+      "batch": 1,
+      "seq": 10,
+      "max_abs_token_diff": 1.3113021850585938e-06
+    },
+    {
+      "batch": 4,
+      "seq": 126,
+      "max_abs_token_diff": 4.410743713378906e-06
+    },
+    {
+      "batch": 5,
+      "seq": 256,
+      "max_abs_token_diff": 3.337860107421875e-06
+    },
+    {
+      "batch": 9,
+      "seq": 10,
+      "max_abs_token_diff": 1.9073486328125e-06
+    },
+    {
+      "batch": 1,
+      "seq": 256,
+      "max_abs_token_diff": 3.6954879760742188e-06
+    }
+  ],
+  "files": {
+    "minilm_fp32.onnx": {
+      "bytes": 90307904,
+      "sha256": "b410583ac9f1d9e3a19e89f6a7a5db86cfb4060cef8d4e8276c0dce06166eeca"
+    },
+    "minilm_int8.onnx": {
+      "bytes": 22726349,
+      "sha256": "617d491cc234fdadb303b9e84c40b58c0d4bdccbeb487d53fef789b9065b78dd"
+    },
+    "tokenizer.json": {
+      "bytes": 711661,
+      "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+    }
+  },
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.23.2",
+    "numpy": "2.2.6"
+  }
+}

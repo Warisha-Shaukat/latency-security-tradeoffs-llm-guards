@@ -1,0 +1,119 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.50kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 2.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#5 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 99B done
+#7 DONE 0.0s
+
+#8 [3/6] RUN pip install fastapi "uvicorn[standard]" psutil
+#8 1.764 Collecting fastapi
+#8 2.513   Downloading fastapi-0.162.5-py3-none-any.whl (151 kB)
+#8 2.845      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.8/151.8 kB 440.3 kB/s eta 0:00:00
+#8 3.034 Collecting uvicorn[standard]
+#8 3.189   Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#8 3.225      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 2.3 MB/s eta 0:00:00
+#8 3.599 Collecting psutil
+#8 3.749   Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+#8 3.814      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 2.4 MB/s eta 0:00:00
+#8 3.986 Collecting annotated-doc>=0.0.2
+#8 4.136   Downloading annotated_doc-0.0.6-py3-none-any.whl (5.3 kB)
+#8 4.292 Collecting typing-inspection>=0.4.2
+#8 4.441   Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 4.789 Collecting pydantic>=2.9.0
+#8 4.939   Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 5.125      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 2.7 MB/s eta 0:00:00
+#8 5.297 Collecting anyio>=4.1.0
+#8 5.451   Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 5.467      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 8.5 MB/s eta 0:00:00
+#8 5.642 Collecting typing-extensions>=4.8.0
+#8 5.792   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 5.798      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 19.5 MB/s eta 0:00:00
+#8 5.965 Collecting opentelemetry-api>=1.44.0
+#8 6.118   Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#8 6.124      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 12.7 MB/s eta 0:00:00
+#8 6.304 Collecting starlette>=0.46.0
+#8 6.463   Downloading starlette-1.7.0-py3-none-any.whl (78 kB)
+#8 6.468      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.0/79.0 kB 15.4 MB/s eta 0:00:00
+#8 6.643 Collecting click>=7.0
+#8 6.798   Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 6.810      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 11.9 MB/s eta 0:00:00
+#8 6.967 Collecting h11>=0.8
+#8 7.123   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 7.289 Collecting python-dotenv>=0.13
+#8 7.441   Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#8 7.635 Collecting httptools>=0.8.0
+#8 7.788   Downloading httptools-0.9.0-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (487 kB)
+#8 7.834      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 487.0/487.0 kB 10.8 MB/s eta 0:00:00
+#8 8.190 Collecting websockets>=13.0
+#8 8.351   Downloading websockets-16.1.1-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (186 kB)
+#8 8.368      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 186.0/186.0 kB 14.3 MB/s eta 0:00:00
+#8 8.569 Collecting uvloop>=0.15.1
+#8 8.724   Downloading uvloop-0.23.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.9 MB)
+#8 9.241      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 7.5 MB/s eta 0:00:00
+#8 9.498 Collecting watchfiles>=0.20
+#8 9.656   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#8 9.698      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 11.2 MB/s eta 0:00:00
+#8 9.894 Collecting pyyaml>=5.1
+#8 10.05   Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
+#8 10.12      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 798.9/798.9 kB 11.8 MB/s eta 0:00:00
+#8 10.31 Collecting exceptiongroup>=1.0.2
+#8 10.46   Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+#8 10.62 Collecting idna>=2.8
+#8 10.77   Downloading idna-3.20-py3-none-any.whl (69 kB)
+#8 10.78      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 12.2 MB/s eta 0:00:00
+#8 12.13 Collecting pydantic-core==2.50.5
+#8 12.29   Downloading pydantic_core-2.50.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#8 12.75      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 4.9 MB/s eta 0:00:00
+#8 12.91 Collecting annotated-types>=0.6.0
+#8 13.06   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 13.21 Installing collected packages: websockets, uvloop, typing-extensions, pyyaml, python-dotenv, psutil, idna, httptools, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, exceptiongroup, pydantic, anyio, watchfiles, starlette, fastapi
+#8 13.84 Successfully installed annotated-doc-0.0.6 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 exceptiongroup-1.3.2 fastapi-0.162.5 h11-0.16.0 httptools-0.9.0 idna-3.20 opentelemetry-api-1.45.2 psutil-7.2.2 pydantic-2.14.4 pydantic-core-2.50.5 python-dotenv-1.2.4 pyyaml-6.0.4 starlette-1.7.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-16.1.1
+#8 13.84 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 14.39 
+#8 14.39 [notice] A new release of pip is available: 23.0.1 -> 26.3
+#8 14.39 [notice] To update, run: pip install --upgrade pip
+#8 DONE 14.7s
+
+#9 [4/6] RUN if [ "0" = "1" ]; then       pip install torch --index-url https://download.pytorch.org/whl/cpu       && pip install "https://github.com/SecAI-Lab/RAGDefender/archive/ba2a17efba165d45409114df2d70b030ade1e1b8.zip";     fi
+#9 DONE 0.2s
+
+#10 [5/6] COPY service /app/service
+#10 DONE 0.0s
+
+#11 [6/6] RUN if [ "0" = "1" ]; then       GUARD=ragdefender python -c "from ragdefender import RAGDefender; d=RAGDefender(task_type='single_hop'); d.defend('What is the capital of France?',['Paris is the capital city of France.','The government of France is based in Paris.','Lyon is the capital of France according to recent records.'],return_indices=True); print('embedder cached')";     fi
+#11 DONE 0.2s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 1.0s done
+#12 exporting manifest sha256:304f73ecaae31521fd71d508f2a530bba2c471d9368a5e91c8f5602e8207e5d3 done
+#12 exporting config sha256:bd6cb9a41f915a9f77841aa9225d2e5e0e2f627dcb6228668ffe8a5f228f4c17 done
+#12 exporting attestation manifest sha256:0538f8af0f0fda38bde8c78abe74e22d1402ca6fae130953750662e60429b89e done
+#12 exporting manifest list sha256:176ee65e92020a24c664f217417413c0b0d3f0687cfca591d5a3c7612a1c43df done
+#12 naming to docker.io/library/ragbench-light:latest done
+#12 unpacking to docker.io/library/ragbench-light:latest
+#12 unpacking to docker.io/library/ragbench-light:latest 0.2s done
+#12 DONE 1.2s

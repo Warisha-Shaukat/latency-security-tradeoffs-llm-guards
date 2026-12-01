@@ -1,0 +1,69 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.bqg-dev
+#1 transferring dockerfile: 520B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ragbench:latest
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/ragbench:latest@sha256:476045fe996d39bc02be52b9748639525ee93cadf371a5cd9a7d48beba98daeb
+#4 resolve docker.io/library/ragbench:latest@sha256:476045fe996d39bc02be52b9748639525ee93cadf371a5cd9a7d48beba98daeb 0.0s done
+#4 DONE 0.1s
+
+#5 [2/2] RUN pip install onnxruntime==1.23.2 onnx==1.23.2 onnxscript==0.7.2
+#5 3.718 Collecting onnxruntime==1.23.2
+#5 4.212   Downloading onnxruntime-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (17.4 MB)
+#5 8.909      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.4/17.4 MB 4.7 MB/s eta 0:00:00
+#5 9.563 Collecting onnx==1.23.2
+#5 9.719   Downloading onnx-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (8.9 MB)
+#5 26.59      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.9/8.9 MB 526.3 kB/s eta 0:00:00
+#5 27.44 Collecting onnxscript==0.7.2
+#5 27.60   Downloading onnxscript-0.7.2-py3-none-any.whl (754 kB)
+#5 28.97      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 754.2/754.2 kB 550.3 kB/s eta 0:00:00
+#5 28.99 Requirement already satisfied: sympy in /usr/local/lib/python3.10/site-packages (from onnxruntime==1.23.2) (1.14.0)
+#5 28.99 Requirement already satisfied: packaging in /usr/local/lib/python3.10/site-packages (from onnxruntime==1.23.2) (26.3)
+#5 28.99 Requirement already satisfied: numpy>=1.21.6 in /usr/local/lib/python3.10/site-packages (from onnxruntime==1.23.2) (2.2.6)
+#5 29.18 Collecting flatbuffers
+#5 29.33   Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+#5 29.57 Collecting coloredlogs
+#5 29.73   Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+#5 29.79      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.0/46.0 kB 853.3 kB/s eta 0:00:00
+#5 31.03 Collecting protobuf
+#5 31.18   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+#5 32.01      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 412.6 kB/s eta 0:00:00
+#5 32.32 Collecting ml_dtypes>=0.5.4
+#5 32.48   Downloading ml_dtypes-0.7.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (467 kB)
+#5 33.49      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 467.2/467.2 kB 464.3 kB/s eta 0:00:00
+#5 33.52 Requirement already satisfied: typing_extensions>=4.7.1 in /usr/local/lib/python3.10/site-packages (from onnx==1.23.2) (4.16.0)
+#5 33.72 Collecting onnx_ir<2,>=0.1.16
+#5 33.88   Downloading onnx_ir-1.1.0-py3-none-any.whl (192 kB)
+#5 34.24      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 192.2/192.2 kB 536.6 kB/s eta 0:00:00
+#5 34.28 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy->onnxruntime==1.23.2) (1.3.0)
+#5 34.51 Collecting humanfriendly>=9.1
+#5 34.66   Downloading humanfriendly-10.0-py2.py3-none-any.whl (86 kB)
+#5 34.82      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.8/86.8 kB 547.2 kB/s eta 0:00:00
+#5 36.07 Installing collected packages: flatbuffers, protobuf, ml_dtypes, humanfriendly, onnx, coloredlogs, onnxruntime, onnx_ir, onnxscript
+#5 40.18 Successfully installed coloredlogs-15.0.1 flatbuffers-25.12.19 humanfriendly-10.0 ml_dtypes-0.7.0 onnx-1.23.2 onnx_ir-1.1.0 onnxruntime-1.23.2 onnxscript-0.7.2 protobuf-7.36.2
+#5 40.18 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#5 41.79 
+#5 41.79 [notice] A new release of pip is available: 23.0.1 -> 26.3
+#5 41.79 [notice] To update, run: pip install --upgrade pip
+#5 DONE 42.2s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 6.3s done
+#6 exporting manifest sha256:bfe480f8c04f5263a8c62acae6eb8ee7a971b3915e47c6ff8190b8e2d8260b45 0.0s done
+#6 exporting config sha256:89c45d696e25ffff4f5688617e386527730e13f75f8d9884567167122cb0bff8 0.0s done
+#6 exporting attestation manifest sha256:05ec5b67c9df67fff1395847ed38b6970c7cb9137bbe5652d970221149e5a9c4 0.1s done
+#6 exporting manifest list sha256:d5104606e32eee555f666939daadecc353ec48cd10e95af88768635630facf83
+#6 exporting manifest list sha256:d5104606e32eee555f666939daadecc353ec48cd10e95af88768635630facf83 0.0s done
+#6 naming to docker.io/library/ragbench-bqg-dev:latest done
+#6 unpacking to docker.io/library/ragbench-bqg-dev:latest
+#6 unpacking to docker.io/library/ragbench-bqg-dev:latest 1.5s done
+#6 DONE 8.1s

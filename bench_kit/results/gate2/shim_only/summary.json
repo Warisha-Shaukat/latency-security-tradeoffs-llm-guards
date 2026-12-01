@@ -1,0 +1,62 @@
+{
+  "name": "shim_only",
+  "settings": {
+    "name": "shim_only",
+    "onnx_file": "",
+    "model_dir": "/kit/models",
+    "batch": 0,
+    "concurrency": 20,
+    "sets": "default,mixed",
+    "out": "/kit/results/gate2"
+  },
+  "state_before": {
+    "torch_importable_during_run": true,
+    "torch_module_loaded": true,
+    "numpy_cos_sim_in_use": false,
+    "BQG_NO_TORCH": null,
+    "BQG_FORCE_NUMPY_SHIM": "1"
+  },
+  "sets": {
+    "default": {
+      "requests": 2000,
+      "identical_removed_sets": 2000,
+      "identical_pct": 100.0,
+      "identical_pct_95ci": [
+        99.80828823994872,
+        100.00000000000003
+      ],
+      "different_requests": 0,
+      "different_how_many_removed": 0,
+      "same_number_removed_but_different_passages": 0,
+      "per_passage_agreement_pct": 100.0,
+      "passages_removed_baseline": 5968,
+      "passages_removed_variant": 5968,
+      "requests_by_batch_size": {
+        "1": 2000
+      },
+      "examples": []
+    },
+    "mixed": {
+      "requests": 2000,
+      "identical_removed_sets": 2000,
+      "identical_pct": 100.0,
+      "identical_pct_95ci": [
+        99.80828823994872,
+        100.00000000000003
+      ],
+      "different_requests": 0,
+      "different_how_many_removed": 0,
+      "same_number_removed_but_different_passages": 0,
+      "per_passage_agreement_pct": 100.0,
+      "passages_removed_baseline": 7687,
+      "passages_removed_variant": 7687,
+      "requests_by_batch_size": {
+        "1": 2000
+      },
+      "examples": []
+    }
+  },
+  "state_after": {
+    "torch_module_loaded": true
+  }
+}
