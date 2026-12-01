@@ -1,0 +1,124 @@
+{
+  "baseline_original": {
+    "health": {
+      "status": "ok",
+      "guard": "ragdefender",
+      "task_type": "single_hop",
+      "embedder": "default",
+      "guard_lock": true,
+      "pid": 1,
+      "rss_mb": 538.3,
+      "ragdefender_version": "0.2.0"
+    },
+    "requests": 2000,
+    "failed": 0,
+    "response_keys": [
+      "guard",
+      "guard_ms",
+      "guard_wait_ms",
+      "n_adv",
+      "n_in",
+      "n_kept",
+      "removed_adv",
+      "removed_benign",
+      "server_total_ms"
+    ],
+    "decision_count_mismatches_vs_baseline_original": 0
+  },
+  "baseline_new_code": {
+    "health": {
+      "status": "ok",
+      "guard": "ragdefender",
+      "task_type": "single_hop",
+      "embedder": "default",
+      "guard_lock": true,
+      "pid": 1,
+      "rss_mb": 538.1,
+      "ragdefender_version": "0.2.0"
+    },
+    "requests": 2000,
+    "failed": 0,
+    "response_keys": [
+      "guard",
+      "guard_ms",
+      "guard_wait_ms",
+      "n_adv",
+      "n_in",
+      "n_kept",
+      "removed_adv",
+      "removed_benign",
+      "server_total_ms"
+    ],
+    "decision_count_mismatches_vs_baseline_original": 0
+  },
+  "bqg_batch": {
+    "health": {
+      "status": "ok",
+      "guard": "bqg",
+      "task_type": "single_hop",
+      "embedder": "default",
+      "guard_lock": true,
+      "pid": 1,
+      "rss_mb": 539.9,
+      "ragdefender_version": "0.2.0",
+      "bqg_batch": true,
+      "bqg_int8": false,
+      "batch_window_ms": 5.0,
+      "max_batch": 8
+    },
+    "requests": 2000,
+    "failed": 0,
+    "response_keys": [
+      "batch_size",
+      "batch_wait_ms",
+      "guard",
+      "guard_ms",
+      "guard_wait_ms",
+      "n_adv",
+      "n_in",
+      "n_kept",
+      "removed_adv",
+      "removed_benign",
+      "server_total_ms"
+    ],
+    "requests_by_batch_size": {
+      "8": 2000
+    },
+    "decision_count_mismatches_vs_baseline_original": 0
+  },
+  "bqg_serial": {
+    "health": {
+      "status": "ok",
+      "guard": "bqg",
+      "task_type": "single_hop",
+      "embedder": "default",
+      "guard_lock": true,
+      "pid": 1,
+      "rss_mb": 539.1,
+      "ragdefender_version": "0.2.0",
+      "bqg_batch": false,
+      "bqg_int8": false,
+      "batch_window_ms": 5.0,
+      "max_batch": 8
+    },
+    "requests": 2000,
+    "failed": 0,
+    "response_keys": [
+      "batch_size",
+      "batch_wait_ms",
+      "guard",
+      "guard_ms",
+      "guard_wait_ms",
+      "n_adv",
+      "n_in",
+      "n_kept",
+      "removed_adv",
+      "removed_benign",
+      "server_total_ms"
+    ],
+    "requests_by_batch_size": {
+      "1": 2000
+    },
+    "decision_count_mismatches_vs_baseline_original": 0
+  }
+}

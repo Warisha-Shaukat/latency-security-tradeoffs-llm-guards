@@ -1,0 +1,54 @@
+{
+  "none_original": {
+    "health": {
+      "status": "ok",
+      "guard": "none",
+      "task_type": "single_hop",
+      "embedder": "default",
+      "guard_lock": true,
+      "pid": 1,
+      "rss_mb": 48.1,
+      "ragdefender_version": "0.2.0"
+    },
+    "requests": 200,
+    "failed": 0,
+    "response_keys": [
+      "guard",
+      "guard_ms",
+      "guard_wait_ms",
+      "n_adv",
+      "n_in",
+      "n_kept",
+      "removed_adv",
+      "removed_benign",
+      "server_total_ms"
+    ],
+    "decision_count_mismatches_vs_none_original": 0
+  },
+  "none_new_code": {
+    "health": {
+      "status": "ok",
+      "guard": "none",
+      "task_type": "single_hop",
+      "embedder": "default",
+      "guard_lock": true,
+      "pid": 1,
+      "rss_mb": 48.2,
+      "ragdefender_version": "0.2.0"
+    },
+    "requests": 200,
+    "failed": 0,
+    "response_keys": [
+      "guard",
+      "guard_ms",
+      "guard_wait_ms",
+      "n_adv",
+      "n_in",
+      "n_kept",
+      "removed_adv",
+      "removed_benign",
+      "server_total_ms"
+    ],
+    "decision_count_mismatches_vs_none_original": 0
+  }
+}

@@ -1,0 +1,16 @@
+image,guard,run,start_to_healthy_s,idle_mem_mb_docker_stats,rss_mb_health
+ragbench:latest,ragdefender,1,4.224,357.6,537.5
+ragbench:latest,ragdefender,2,3.957,356.8,537.4
+ragbench:latest,ragdefender,3,3.988,357.1,537.3
+ragbench:latest,ragdefender,4,4.358,356.6,537.9
+ragbench:latest,ragdefender,5,4.083,357.5,537.7
+ragbench:latest,none,1,0.406,35.3,48.0
+ragbench:latest,none,2,0.463,35.4,48.2
+ragbench:latest,none,3,0.454,35.6,47.9
+ragbench:latest,none,4,0.433,36.1,48.0
+ragbench:latest,none,5,0.443,36.2,48.0
+ragbench-light:latest,none,1,0.408,35.5,48.4
+ragbench-light:latest,none,2,0.438,35.3,48.2
+ragbench-light:latest,none,3,0.41,34.8,48.0
+ragbench-light:latest,none,4,0.692,41.3,47.9
+ragbench-light:latest,none,5,0.444,35.9,48.0

@@ -1,0 +1,28 @@
+[2026-11-30 22:24:57,123] LAPTOP-8BHRNUM3/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-30 22:24:57,124] LAPTOP-8BHRNUM3/INFO/locust.runners: Shape test starting.
+[2026-11-30 22:24:57,124] LAPTOP-8BHRNUM3/INFO/locust.runners: Shape worker starting
+[2026-11-30 22:24:57,124] LAPTOP-8BHRNUM3/INFO/locust.runners: Shape test updating to 5 users at 5.00 spawn rate
+[2026-11-30 22:24:57,124] LAPTOP-8BHRNUM3/INFO/locust.runners: Ramping to 5 users at a rate of 5.00 per second
+[2026-11-30 22:24:57,125] LAPTOP-8BHRNUM3/INFO/locust.runners: All users spawned: {"RagUser": 5} (5 total users)
+[2026-11-30 22:25:27,393] LAPTOP-8BHRNUM3/INFO/locust.runners: Shape test updating to 40 users at 40.00 spawn rate
+[2026-11-30 22:25:27,394] LAPTOP-8BHRNUM3/INFO/locust.runners: Ramping to 40 users at a rate of 40.00 per second
+[2026-11-30 22:25:27,396] LAPTOP-8BHRNUM3/INFO/locust.runners: All users spawned: {"RagUser": 40} (40 total users)
+[2026-11-30 22:25:57,499] LAPTOP-8BHRNUM3/INFO/locust.runners: Shape test updating to 5 users at 40.00 spawn rate
+[2026-11-30 22:25:57,499] LAPTOP-8BHRNUM3/INFO/locust.runners: Ramping to 5 users at a rate of 40.00 per second
+[2026-11-30 22:25:57,505] LAPTOP-8BHRNUM3/INFO/locust.runners: All users spawned: {"RagUser": 5} (5 total users)
+[2026-11-30 22:26:27,710] LAPTOP-8BHRNUM3/INFO/locust.runners: Shape test stopping
+[2026-11-30 22:26:27,754] LAPTOP-8BHRNUM3/INFO/locust.main: Shape test completed, shutting down
+[2026-11-30 22:26:27,760] LAPTOP-8BHRNUM3/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /ask                                                                            4606     0(0.00%) |    222     220     268    220 |   50.82        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      4606     0(0.00%) |    222     220     268    220 |   50.82        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /ask                                                                                  220    220    220    220    220    220    220    220    270    270    270   4606
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            220    220    220    220    220    220    220    220    270    270    270   4606
+

@@ -1,0 +1,77 @@
+--- original_kit/service/app.py	2026-10-10 16:56:56.702054700 +0500
++++ bench_kit/service/app.py	2026-12-01 23:45:15.991741800 +0500
+@@ -18,7 +18,14 @@
+                        defender is not verified); 0 = allow concurrent guard calls
+   MOCK_GUARD_MS        CPU spin time for GUARD=mock (default 30)
+ 
++Only for GUARD=bqg (Batched Quantized Guard, see service/bqg.py):
++  BQG_BATCH            1 = micro-batching scheduler (default); 0 = one request at a time under a lock
++  BQG_INT8             1 = INT8 ONNX embedder (not implemented yet); 0 = baseline embedder (default)
++  BATCH_WINDOW_MS      longest wait for more requests, from the oldest one's arrival (default 5)
++  MAX_BATCH            most requests in one forward pass (default 8)
++
+ Per-response diagnostics: guard_wait_ms (time queued for the guard lock) and guard_ms (guard compute).
++GUARD=bqg adds batch_size and batch_wait_ms.
+ """
+ import asyncio
+ import os
+@@ -67,6 +74,7 @@
+ 
+ _lock = threading.Lock()
+ defender = None
++bqg_guard = None
+ 
+ 
+ def build_passages(n, n_adv, seed):
+@@ -134,7 +142,22 @@
+         for s in range(3):  # warm-up: loads/initialises the embedder before any timing
+             q, texts, _ = build_passages(10, 3, s)
+             defender.defend(q, texts, return_indices=True)
++    global bqg_guard
++    if GUARD == "bqg":
++        from service.bqg import BQGGuard
++
++        bqg_guard = BQGGuard(
++            task_type=TASK_TYPE, embedder=EMBEDDER,
++            batch=os.getenv("BQG_BATCH", "1") == "1", int8=os.getenv("BQG_INT8", "0") == "1",
++            window_ms=float(os.getenv("BATCH_WINDOW_MS", "5")), max_batch=int(os.getenv("MAX_BATCH", "8")),
++            lock=GUARD_LOCK,
++        )
++        for s in range(3):  # same warm-up as the baseline
++            q, texts, _ = build_passages(10, 3, s)
++            bqg_guard.run_sync(q, texts)
+     yield
++    if bqg_guard is not None:
++        bqg_guard.close()
+ 
+ 
+ app = FastAPI(lifespan=lifespan)
+@@ -160,6 +183,8 @@
+         info["ragdefender_version"] = version("ragdefender")
+     except Exception:
+         pass
++    if bqg_guard is not None:
++        info.update(bqg_guard.info())
+     return info
+ 
+ 
+@@ -170,7 +195,12 @@
+     await asyncio.sleep(RETRIEVE_MS / 1000.0)  # simulated retrieval
+ 
+     removed, wait_ms, guard_ms = [], 0.0, 0.0
+-    if GUARD != "none":
++    extra = {}
++    if GUARD == "bqg":
++        r = await bqg_guard.run(query, texts)
++        removed, wait_ms, guard_ms = r.removed, r.wait_ms, r.compute_ms
++        extra = {"batch_size": r.batch_size, "batch_wait_ms": round(r.batch_wait_ms, 3)}
++    elif GUARD != "none":
+         removed, wait_ms, guard_ms = await asyncio.to_thread(apply_guard, query, texts)
+     kept = len(texts) - len(removed)
+ 
+@@ -186,4 +216,5 @@
+         "guard_wait_ms": round(wait_ms, 3),
+         "guard_ms": round(guard_ms, 3),
+         "server_total_ms": round((time.perf_counter() - t0) * 1000.0, 3),
++        **extra,
+     }

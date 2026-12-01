@@ -1,0 +1,99 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2226.31it/s]
+synthetic_passages {"mean": 18.445583211322596, "p50": 18, "p95": 22, "max": 23, "share_over_128_pct": 0.0, "share_over_256_pct": 0.0}
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (450 > 256). Running this sequence through the model will result in indexing errors
+artifact_attack_and_golden_passages {"mean": 55.6, "p50": 41, "p95": 150, "max": 460, "share_over_128_pct": 6.266666666666667, "share_over_256_pct": 1.5333333333333334}
+{
+  "groups": {
+    "synthetic_passages": {
+      "texts": 4098,
+      "tokens_per_passage": {
+        "mean": 18.445583211322596,
+        "p50": 18,
+        "p95": 22,
+        "max": 23,
+        "share_over_128_pct": 0.0,
+        "share_over_256_pct": 0.0
+      },
+      "cosine_to_pytorch_fp32": {
+        "fp32_onnx": {
+          "n": 4098,
+          "mean": 0.9999999909385814,
+          "min": 0.9999998211860657,
+          "p1": 0.9999998807907104,
+          "p5": 0.9999998807907104,
+          "p50": 1.0
+        },
+        "int8": {
+          "n": 4098,
+          "mean": 0.9712539354349241,
+          "min": 0.9566745758056641,
+          "p1": 0.9629770517349243,
+          "p5": 0.965376079082489,
+          "p50": 0.9713684320449829
+        },
+        "int8_perchannel": {
+          "n": 4098,
+          "mean": 0.9936214118192346,
+          "min": 0.9864879846572876,
+          "p1": 0.99058997631073,
+          "p5": 0.991547703742981,
+          "p50": 0.9937532544136047
+        },
+        "fp32_onnx_cut_at_128_tokens": {
+          "n": 4098,
+          "mean": 0.9999999909385814,
+          "min": 0.9999998211860657,
+          "p1": 0.9999998807907104,
+          "p5": 0.9999998807907104,
+          "p50": 1.0
+        }
+      }
+    },
+    "artifact_attack_and_golden_passages": {
+      "texts": 3000,
+      "tokens_per_passage": {
+        "mean": 55.6,
+        "p50": 41,
+        "p95": 150,
+        "max": 460,
+        "share_over_128_pct": 6.266666666666667,
+        "share_over_256_pct": 1.5333333333333334
+      },
+      "cosine_to_pytorch_fp32": {
+        "fp32_onnx": {
+          "n": 3000,
+          "mean": 0.9999999907612801,
+          "min": 0.9999997615814209,
+          "p1": 0.9999998807907104,
+          "p5": 0.9999998807907104,
+          "p50": 1.0
+        },
+        "int8": {
+          "n": 3000,
+          "mean": 0.9583004845976829,
+          "min": 0.8715857863426208,
+          "p1": 0.9134490489959717,
+          "p5": 0.9336562752723694,
+          "p50": 0.9611502289772034
+        },
+        "int8_perchannel": {
+          "n": 3000,
+          "mean": 0.9930365642309189,
+          "min": 0.9782147407531738,
+          "p1": 0.9879714250564575,
+          "p5": 0.9901565313339233,
+          "p50": 0.9932743310928345
+        },
+        "fp32_onnx_cut_at_128_tokens": {
+          "n": 3000,
+          "mean": 0.9941492208242416,
+          "min": 0.6886175870895386,
+          "p1": 0.8352922201156616,
+          "p5": 0.9672133922576904,
+          "p50": 1.0
+        }
+      }
+    }
+  }
+}

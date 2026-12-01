@@ -1,0 +1,268 @@
+Could not reach the Hub ([Errno -3] Temporary failure in name resolution). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2455.11it/s]
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+Retrying in 1s [Retry 1/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+Retrying in 2s [Retry 2/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+Retrying in 4s [Retry 3/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+Retrying in 8s [Retry 4/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+Retrying in 8s [Retry 5/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+Retrying in 1s [Retry 1/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+Retrying in 2s [Retry 2/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+Retrying in 4s [Retry 3/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+Retrying in 8s [Retry 4/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+Retrying in 8s [Retry 5/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+Retrying in 1s [Retry 1/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+Retrying in 2s [Retry 2/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+Retrying in 4s [Retry 3/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+Retrying in 8s [Retry 4/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+Retrying in 8s [Retry 5/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+{
+  "sizes": {
+    "5": {
+      "n_adv": 3,
+      "iters": 200,
+      "plain_total_ms": {
+        "mean": 21.52996648502267,
+        "p50": 21.389834000729024,
+        "p95": 23.51127400106634
+      },
+      "stages_ms_mean": {
+        "tokenize": 0.5866153049919376,
+        "forward": 16.840029275017514,
+        "encode_other": 1.1375301699990814,
+        "agglomerative": 0.5625539550055692,
+        "tfidf": 2.2633197099457902,
+        "stage1_other": 0.043037195018769125,
+        "top_pairs": 0.2028376550424582,
+        "stage2_other": 0.015259044948834344,
+        "defend_other": 0.02644226002303185,
+        "total": 21.677624569992986
+      },
+      "stages_ms_p50": {
+        "tokenize": 0.5775019999418873,
+        "forward": 16.527804000361357,
+        "encode_other": 1.1128319983981783,
+        "agglomerative": 0.5469479983730707,
+        "tfidf": 2.2281889996520476,
+        "stage1_other": 0.041367999074282125,
+        "top_pairs": 0.1883669992821524,
+        "stage2_other": 0.013974002285976894,
+        "defend_other": 0.02504599979147315,
+        "total": 21.290969001711346
+      },
+      "decision_mismatch_instrumented_vs_plain": 0,
+      "mean_removed": 1.93,
+      "tokens_per_passage": {
+        "mean": 15.126,
+        "max": 19
+      }
+    },
+    "10": {
+      "n_adv": 3,
+      "iters": 200,
+      "plain_total_ms": {
+        "mean": 36.00063908008451,
+        "p50": 35.540216998924734,
+        "p95": 38.78911300125765
+      },
+      "stages_ms_mean": {
+        "tokenize": 0.8852869500242377,
+        "forward": 30.64672464495743,
+        "encode_other": 1.1709545999747206,
+        "agglomerative": 0.6100265149416373,
+        "tfidf": 2.478419394901721,
+        "stage1_other": 0.04772591007167648,
+        "top_pairs": 0.3046334600458067,
+        "stage2_other": 0.017039774893419235,
+        "defend_other": 0.02943653021247883,
+        "total": 36.19024778002313
+      },
+      "stages_ms_p50": {
+        "tokenize": 0.8715409985597944,
+        "forward": 30.232357999921078,
+        "encode_other": 1.1565810000320198,
+        "agglomerative": 0.5887320003239438,
+        "tfidf": 2.4294559989357367,
+        "stage1_other": 0.04311299926484935,
+        "top_pairs": 0.2920659990195418,
+        "stage2_other": 0.01682199763308745,
+        "defend_other": 0.02715399932640139,
+        "total": 35.70487200158823
+      },
+      "decision_mismatch_instrumented_vs_plain": 0,
+      "mean_removed": 2.98,
+      "tokens_per_passage": {
+        "mean": 14.826,
+        "max": 19
+      }
+    },
+    "20": {
+      "n_adv": 3,
+      "iters": 200,
+      "plain_total_ms": {
+        "mean": 77.48953887503376,
+        "p50": 76.98815499861666,
+        "p95": 82.72090699938417
+      },
+      "stages_ms_mean": {
+        "tokenize": 1.592256734993498,
+        "forward": 70.14934497005015,
+        "encode_other": 1.4331232048971287,
+        "agglomerative": 0.7423284650576534,
+        "tfidf": 2.726921065050192,
+        "stage1_other": 0.05315629990036541,
+        "top_pairs": 0.6741925599999377,
+        "stage2_other": 0.020266144993001944,
+        "defend_other": 0.029792864952469245,
+        "total": 77.4213823098944
+      },
+      "stages_ms_p50": {
+        "tokenize": 1.4976009988458827,
+        "forward": 69.31520900070609,
+        "encode_other": 1.3408600007096538,
+        "agglomerative": 0.6650760005868506,
+        "tfidf": 2.6459099990461254,
+        "stage1_other": 0.04998599979444407,
+        "top_pairs": 0.6538840007124236,
+        "stage2_other": 0.018926999473478645,
+        "defend_other": 0.028510999982245266,
+        "total": 76.65413099857687
+      },
+      "decision_mismatch_instrumented_vs_plain": 0,
+      "mean_removed": 3.51,
+      "tokens_per_passage": {
+        "mean": 16.48275,
+        "max": 23
+      }
+    },
+    "50": {
+      "n_adv": 3,
+      "iters": 200,
+      "plain_total_ms": {
+        "mean": 177.52817216489348,
+        "p50": 174.87142000027234,
+        "p95": 188.678873999379
+      },
+      "stages_ms_mean": {
+        "tokenize": 3.6482008400525956,
+        "forward": 164.40667049993863,
+        "encode_other": 1.4179933650120802,
+        "agglomerative": 0.8859550449869857,
+        "tfidf": 3.386217265006053,
+        "stage1_other": 0.05110312997203437,
+        "top_pairs": 3.057829550034512,
+        "stage2_other": 0.03186534493579529,
+        "defend_other": 0.039071355076885084,
+        "total": 176.92490639501557
+      },
+      "stages_ms_p50": {
+        "tokenize": 3.5896530007448746,
+        "forward": 162.36164399924746,
+        "encode_other": 1.3130560000718106,
+        "agglomerative": 0.8427039992966456,
+        "tfidf": 3.3236520011996618,
+        "stage1_other": 0.04888699913863093,
+        "top_pairs": 2.969522000057623,
+        "stage2_other": 0.027460999262984842,
+        "defend_other": 0.037278001400409266,
+        "total": 174.82708399984404
+      },
+      "decision_mismatch_instrumented_vs_plain": 0,
+      "mean_removed": 6.83,
+      "tokens_per_passage": {
+        "mean": 17.7092,
+        "max": 23
+      }
+    }
+  },
+  "env": {
+    "python": "3.10.22",
+    "ragdefender": "0.2.0",
+    "torch": "2.14.1+cpu",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "embedder_modules": [
+      "Transformer",
+      "Pooling",
+      "Normalize"
+    ],
+    "max_seq_length": 256,
+    "embedder_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "torch_num_threads": 2,
+    "os_cpu_count": 12,
+    "OMP_NUM_THREADS": "2",
+    "threadpools": [
+      {
+        "internal_api": "openmp",
+        "num_threads": 2
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 2
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 2
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 2
+      }
+    ]
+  },
+  "encode_scaling": {
+    "1": {
+      "p50_ms": 7.88798199937446,
+      "mean_ms": 8.031607649900252,
+      "p50_ms_per_text": 7.88798199937446
+    },
+    "5": {
+      "p50_ms": 19.204712998543982,
+      "mean_ms": 19.31298478327032,
+      "p50_ms_per_text": 3.8409425997087965
+    },
+    "10": {
+      "p50_ms": 31.483396000112407,
+      "mean_ms": 31.69718479994117,
+      "p50_ms_per_text": 3.1483396000112407
+    },
+    "20": {
+      "p50_ms": 59.324337998987176,
+      "mean_ms": 60.437221249806804,
+      "p50_ms_per_text": 2.9662168999493588
+    },
+    "40": {
+      "p50_ms": 122.17409699951531,
+      "mean_ms": 122.94390286685181,
+      "p50_ms_per_text": 3.054352424987883
+    },
+    "80": {
+      "p50_ms": 262.00654199965356,
+      "mean_ms": 264.2020440167774,
+      "p50_ms_per_text": 3.2750817749956695
+    }
+  },
+  "stage_split_problems": []
+}

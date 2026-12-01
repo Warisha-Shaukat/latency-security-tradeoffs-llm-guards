@@ -1,0 +1,81 @@
+START 2026-11-30T22:18:22+05:00 | python bench/run_experiment.py --mode docker --guard none --workload steady --users 20 --duration 60 --repeat 3
+END   2026-11-30T22:21:34+05:00 rc=0
+START 2026-11-30T22:21:34+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 20 --duration 60 --repeat 3
+END   2026-11-30T22:24:55+05:00 rc=0
+START 2026-11-30T22:24:55+05:00 | python bench/run_experiment.py --mode docker --guard none --workload burst --repeat 3
+END   2026-11-30T22:29:35+05:00 rc=0
+START 2026-11-30T22:29:35+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload burst --repeat 3
+END   2026-11-30T22:34:31+05:00 rc=0
+START 2026-11-30T22:34:31+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 1 --duration 60 --repeat 3 --label rd_u1
+END   2026-11-30T22:37:49+05:00 rc=0
+START 2026-11-30T22:37:49+05:00 | python bench/run_experiment.py --mode docker --guard none --workload steady --users 1 --duration 60 --repeat 3 --label none_u1
+END   2026-11-30T22:41:00+05:00 rc=0
+START 2026-11-30T22:41:00+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 5 --duration 60 --repeat 3 --label rd_u5
+END   2026-11-30T22:44:20+05:00 rc=0
+START 2026-11-30T22:44:20+05:00 | python bench/run_experiment.py --mode docker --guard none --workload steady --users 5 --duration 60 --repeat 3 --label none_u5
+END   2026-11-30T22:47:32+05:00 rc=0
+START 2026-11-30T22:47:32+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 10 --duration 60 --repeat 3 --label rd_u10
+END   2026-11-30T22:50:52+05:00 rc=0
+START 2026-11-30T22:50:52+05:00 | python bench/run_experiment.py --mode docker --guard none --workload steady --users 10 --duration 60 --repeat 3 --label none_u10
+END   2026-11-30T22:54:04+05:00 rc=0
+START 2026-11-30T22:54:04+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 40 --duration 60 --repeat 3 --label rd_u40
+END   2026-11-30T22:57:26+05:00 rc=0
+START 2026-11-30T22:57:26+05:00 | python bench/run_experiment.py --mode docker --guard none --workload steady --users 40 --duration 60 --repeat 3 --label none_u40
+END   2026-11-30T23:00:37+05:00 rc=0
+START 2026-11-30T23:00:37+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 20 --duration 60 --repeat 3 --cpus 1 --label rd_u20_cpu1
+END   2026-11-30T23:03:58+05:00 rc=0
+START 2026-11-30T23:03:58+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 20 --duration 60 --repeat 3 --cpus 4 --label rd_u20_cpu4
+END   2026-11-30T23:07:16+05:00 rc=0
+START 2026-11-30T23:07:16+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 20 --duration 60 --repeat 3 --memory 1g --label rd_u20_mem1g
+END   2026-11-30T23:10:34+05:00 rc=0
+START 2026-11-30T23:10:34+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 20 --duration 60 --repeat 3 --n-passages 5 --label rd_u20_p5
+END   2026-11-30T23:13:52+05:00 rc=0
+START 2026-11-30T23:13:52+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 20 --duration 60 --repeat 3 --n-passages 20 --label rd_u20_p20
+END   2026-11-30T23:17:13+05:00 rc=0
+START 2026-11-30T23:17:13+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 20 --duration 60 --repeat 3 --n-passages 50 --label rd_u20_p50
+END   2026-11-30T23:20:37+05:00 rc=0
+START 2026-11-30T23:20:37+05:00 | python bench/run_experiment.py --mode docker --guard ragdefender --workload steady --users 20 --duration 60 --repeat 3 --guard-lock 0 --label rd_u20_nolock_EXPERIMENT
+END   2026-11-30T23:23:55+05:00 rc=0
+ALL DONE 2026-11-30T23:23:56+05:00
+START 2026-11-30T23:24:00+05:00 | docker build --build-arg WITH_RAGDEFENDER=0 -t ragbench-light .
+START 2026-11-30T23:24:20+05:00 | python bench/measure_startup.py --repeat 5
+END   2026-11-30T23:27:48+05:00
+
+# ---- BQG work, second laptop (i5-12450H), from 2026-12-01 ----
+# Exact commands (run from bench_kit/ unless noted)
+
+# Phase 0
+docker build -t ragbench .
+# rebuild after pip timeout (see docs/TROUBLESHOOTING.md)
+docker build --progress=plain -t ragbench .
+# Phase 0 profiling, second laptop (ai-hub-mongo stopped)
+for k in 1 2 3: docker run --rm --network none --cpus 2 --memory 4g -v "<bench_kit>:/kit" -w /app -e PYTHONPATH=/app ragbench python /kit/bench/profile_guard.py --out /kit/results/profile/run$k
+docker run --rm --network none -v "<bench_kit>:/kit" python:3.12-slim python -I /kit/bench/profile_report.py
+
+# Phase 1 unit tests
+docker run --rm --network none --cpus 2 --memory 4g -v "<kit>:/kit:ro" -v "<kit>/service:/app/service:ro" -w /app -e PYTHONPATH=/app -e PYTHONDONTWRITEBYTECODE=1 ragbench python -m unittest discover -s /kit/tests -v
+
+# Phase 1 / GATE 1: index-level decision check
+docker run --rm --network none --cpus 2 --memory 4g -e HF_HUB_OFFLINE=1 -v "<kit>:/kit" -v "<kit>/service:/app/service:ro" -w /app -e PYTHONPATH=/app -e PYTHONDONTWRITEBYTECODE=1 ragbench python /kit/bench/check_decisions.py --out /kit/results/gate1
+docker run ... (same as above) python /kit/bench/check_decisions.py --out /kit/results/gate1/waves --requests 1000 --waves
+bash bench/gate1_service.sh
+
+# Phase 2: dev image with ONNX tools
+docker build -f Dockerfile.bqg-dev -t ragbench-bqg-dev .
+
+# Phase 2 export + INT8 quantization
+docker run --rm --network none -e HF_HUB_OFFLINE=1 -v "<kit>:/kit" -w /app -e PYTHONPATH=/app -e PYTHONDONTWRITEBYTECODE=1 ragbench-bqg-dev python /kit/bench/export_onnx.py --out /kit/models
+# export probes (which exporter/attention reproduces the torch outputs)
+for combo in "legacy sdpa" "legacy eager" "dynamo sdpa" "dynamo eager": python /kit/bench/export_onnx.py --out /kit/models_probe/<exporter>_<attn> --exporter <exporter> --attn <attn>
+
+# Final export (dynamo exporter, sdpa): default INT8 and a per-channel variant
+docker run ... ragbench-bqg-dev python /kit/bench/export_onnx.py --out /kit/models
+docker run ... ragbench-bqg-dev python /kit/bench/export_onnx.py --out /kit/models --per-channel --suffix _perchannel
+
+# GATE 2 (each line: prefix = docker run --rm --network none --cpus 2 --memory 4g -e HF_HUB_OFFLINE=1 -v "<kit>:/kit" -v "<kit>/service:/app/service:ro" -w /app -e PYTHONPATH=/app)
+ragbench python /kit/bench/check_reference.py
+ragbench-bqg-dev [-e BQG_NO_TORCH=1] [-e BQG_FORCE_NUMPY_SHIM=1] python /kit/bench/check_gate2.py --name <name> [--onnx-file <f>] --batch 0|1
+bash bench/gate2_matrix.sh   # attribution matrix, see the script for the exact docker commands
+docker run --rm --network none -e HF_HUB_OFFLINE=1 -v "<kit>:/kit" -v "<RAGDefender artifacts>:/data:ro" -w /app -e PYTHONPATH=/app ragbench-bqg-dev python /kit/bench/quant_quality.py
+bash bench/gate2_service.sh
+docker run --rm --network none -v "<kit>:/kit" python:3.12-slim python -I /kit/bench/gate2_report.py

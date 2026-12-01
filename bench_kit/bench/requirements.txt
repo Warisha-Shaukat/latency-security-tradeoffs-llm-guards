@@ -1,0 +1,5 @@
+locust>=2.20
+psutil>=5.9
+# only needed for --mode local (not docker):
+fastapi>=0.110
+uvicorn>=0.29

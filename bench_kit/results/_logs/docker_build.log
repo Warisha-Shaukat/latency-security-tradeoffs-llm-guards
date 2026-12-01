@@ -1,0 +1,380 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.35kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 4.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 7.39kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#6 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#6 sha256:cc1cbe171e30bea48715fd96ecf842ad9fae425ce5a18917bee871684eb836f1 0B / 249B 0.2s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 0B / 13.92MB 0.2s
+#6 sha256:1189ef607cc64ff2e2a214c12e5f46402dc316a1a62cc5adb7071616882df7ee 0B / 1.29MB 0.2s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 0B / 29.84MB 0.2s
+#6 sha256:cc1cbe171e30bea48715fd96ecf842ad9fae425ce5a18917bee871684eb836f1 249B / 249B 0.4s done
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 1.05MB / 13.92MB 2.0s
+#6 sha256:1189ef607cc64ff2e2a214c12e5f46402dc316a1a62cc5adb7071616882df7ee 1.29MB / 1.29MB 2.4s done
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 2.10MB / 13.92MB 2.7s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 2.10MB / 29.84MB 2.9s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 3.15MB / 13.92MB 3.3s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 4.19MB / 13.92MB 3.8s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 4.19MB / 29.84MB 3.8s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 5.24MB / 13.92MB 4.4s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 6.29MB / 13.92MB 4.8s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 6.29MB / 29.84MB 5.0s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 7.34MB / 13.92MB 5.6s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 8.39MB / 13.92MB 6.3s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 8.39MB / 29.84MB 6.3s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 9.44MB / 13.92MB 7.8s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 10.49MB / 29.84MB 7.8s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 10.49MB / 13.92MB 9.0s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 12.58MB / 29.84MB 9.9s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 11.53MB / 13.92MB 10.2s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 14.68MB / 29.84MB 10.5s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 12.58MB / 13.92MB 10.8s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 16.78MB / 29.84MB 11.3s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 13.63MB / 13.92MB 11.6s
+#6 sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 13.92MB / 13.92MB 11.6s done
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 18.87MB / 29.84MB 11.9s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 20.97MB / 29.84MB 12.3s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 23.07MB / 29.84MB 13.1s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 25.17MB / 29.84MB 13.5s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 27.26MB / 29.84MB 14.4s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 29.36MB / 29.84MB 15.5s
+#6 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 29.84MB / 29.84MB 16.0s done
+#6 extracting sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e
+#6 extracting sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 0.4s done
+#6 DONE 16.5s
+
+#6 [1/6] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#6 extracting sha256:1189ef607cc64ff2e2a214c12e5f46402dc316a1a62cc5adb7071616882df7ee 0.0s done
+#6 extracting sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca
+#6 extracting sha256:79f4247a2db52342f23c9ff6911633949443ca83b454d185a05ed6fc8689ffca 0.2s done
+#6 DONE 16.7s
+
+#6 [1/6] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#6 extracting sha256:cc1cbe171e30bea48715fd96ecf842ad9fae425ce5a18917bee871684eb836f1 done
+#6 DONE 16.7s
+
+#7 [2/6] WORKDIR /app
+#7 DONE 0.1s
+
+#8 [3/6] RUN pip install fastapi "uvicorn[standard]" psutil
+#8 1.894 Collecting fastapi
+#8 2.810   Downloading fastapi-0.162.5-py3-none-any.whl (151 kB)
+#8 3.767      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.8/151.8 kB 197.4 kB/s eta 0:00:00
+#8 4.128 Collecting uvicorn[standard]
+#8 4.321   Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#8 5.106      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 116.5 kB/s eta 0:00:00
+#8 6.677 Collecting psutil
+#8 6.877   Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+#8 9.758      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 57.1 kB/s eta 0:00:00
+#8 10.50 Collecting starlette>=0.46.0
+#8 10.70   Downloading starlette-1.7.0-py3-none-any.whl (78 kB)
+#8 13.57      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.0/79.0 kB 38.9 kB/s eta 0:00:00
+#8 14.68 Collecting typing-extensions>=4.8.0
+#8 14.88   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 16.21      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 47.1 kB/s eta 0:00:00
+#8 17.32 Collecting opentelemetry-api>=1.44.0
+#8 17.53   Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#8 19.63      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 30.5 kB/s eta 0:00:00
+#8 25.29 Collecting pydantic>=2.9.0
+#8 25.50   Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 38.45      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 40.1 kB/s eta 0:00:00
+#8 39.03 Collecting typing-inspection>=0.4.2
+#8 39.24   Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 39.94 Collecting annotated-doc>=0.0.2
+#8 40.16   Downloading annotated_doc-0.0.6-py3-none-any.whl (5.3 kB)
+#8 40.88 Collecting anyio>=4.1.0
+#8 41.11   Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 46.63      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 25.7 kB/s eta 0:00:00
+#8 46.90 Collecting h11>=0.8
+#8 47.10   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 49.08 Collecting click>=7.0
+#8 49.29   Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 54.30      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 26.7 kB/s eta 0:00:00
+#8 66.05 Collecting watchfiles>=0.20
+#8 66.24   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#8 87.62      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 21.6 kB/s eta 0:00:00
+#8 89.63 Collecting uvloop>=0.15.1
+#8 89.84   Downloading uvloop-0.23.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.9 MB)
+#8 239.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 31.6 kB/s eta 0:00:00
+#8 242.2 Collecting pyyaml>=5.1
+#8 242.4   Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
+#8 280.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 798.9/798.9 kB 23.8 kB/s eta 0:00:00
+#8 281.5 Collecting python-dotenv>=0.13
+#8 281.7   Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#8 292.3 Collecting websockets>=13.0
+#8 292.5   Downloading websockets-16.1.1-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (186 kB)
+#8 299.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 186.0/186.0 kB 28.0 kB/s eta 0:00:00
+#8 300.7 Collecting httptools>=0.8.0
+#8 300.8   Downloading httptools-0.9.0-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (487 kB)
+#8 322.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 487.0/487.0 kB 23.1 kB/s eta 0:00:00
+#8 322.6 Collecting idna>=2.8
+#8 322.8   Downloading idna-3.20-py3-none-any.whl (69 kB)
+#8 325.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 35.6 kB/s eta 0:00:00
+#8 325.8 Collecting exceptiongroup>=1.0.2
+#8 326.0   Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+#8 387.5 Collecting pydantic-core==2.50.5
+#8 387.6   Downloading pydantic_core-2.50.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#8 466.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 29.3 kB/s eta 0:00:00
+#8 467.2 Collecting annotated-types>=0.6.0
+#8 467.4   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 468.1 Installing collected packages: websockets, uvloop, typing-extensions, pyyaml, python-dotenv, psutil, idna, httptools, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, exceptiongroup, pydantic, anyio, watchfiles, starlette, fastapi
+#8 468.9 Successfully installed annotated-doc-0.0.6 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 exceptiongroup-1.3.2 fastapi-0.162.5 h11-0.16.0 httptools-0.9.0 idna-3.20 opentelemetry-api-1.45.2 psutil-7.2.2 pydantic-2.14.4 pydantic-core-2.50.5 python-dotenv-1.2.4 pyyaml-6.0.4 starlette-1.7.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-16.1.1
+#8 468.9 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 469.6 
+#8 469.6 [notice] A new release of pip is available: 23.0.1 -> 26.3
+#8 469.6 [notice] To update, run: pip install --upgrade pip
+#8 DONE 470.2s
+
+#9 [4/6] RUN if [ "1" = "1" ]; then       pip install torch --index-url https://download.pytorch.org/whl/cpu       && pip install "https://github.com/SecAI-Lab/RAGDefender/archive/ba2a17efba165d45409114df2d70b030ade1e1b8.zip";     fi
+#9 0.594 Looking in indexes: https://download.pytorch.org/whl/cpu
+#9 1.894 Collecting torch
+#9 1.894   Obtaining dependency information for torch from https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl.metadata
+#9 2.896   Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (37 kB)
+#9 3.170 Collecting sympy>=1.13.3
+#9 3.170   Obtaining dependency information for sympy>=1.13.3 from https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl.metadata
+#9 3.976   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+#9 4.310 Collecting filelock
+#9 4.310   Obtaining dependency information for filelock from https://files.pythonhosted.org/packages/ee/86/032133892a5de43b5a98200b01aadcad68cc255e274a762f08b8a76d2912/filelock-4.1.0-py3-none-any.whl.metadata
+#9 4.484   Downloading filelock-4.1.0-py3-none-any.whl.metadata (2.0 kB)
+#9 4.777 Collecting fsspec>=0.8.5
+#9 4.777   Obtaining dependency information for fsspec>=0.8.5 from https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl.metadata
+#9 4.971   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+#9 5.184 Requirement already satisfied: setuptools>=77.0.3 in /usr/local/lib/python3.10/site-packages (from torch) (79.0.1)
+#9 5.450 Collecting networkx>=2.5.1
+#9 5.450   Obtaining dependency information for networkx>=2.5.1 from https://files.pythonhosted.org/packages/b9/54/dd730b32ea14ea797530a4479b2ed46a6fb250f682a9cfb997e968bf0261/networkx-3.4.2-py3-none-any.whl.metadata
+#9 5.916   Downloading networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+#9 6.136 Collecting jinja2
+#9 6.136   Obtaining dependency information for jinja2 from https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata
+#9 6.189   Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 6.190 Discarding https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (from https://download.pytorch.org/whl/cpu/jinja2/): Requested jinja2 from https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (from torch) has inconsistent Name: expected 'jinja2', but metadata has 'Jinja2'
+#9 6.193   Obtaining dependency information for jinja2 from https://download.pytorch.org/whl/Jinja2-3.1.4-py3-none-any.whl.metadata
+#9 6.340   Downloading https://download.pytorch.org/whl/Jinja2-3.1.4-py3-none-any.whl.metadata (2.6 kB)
+#9 6.393 Discarding https://download.pytorch.org/whl/Jinja2-3.1.4-py3-none-any.whl#sha256=bc5dd2abb727a5319567b7a813e6a2e7318c39f4f487cfe6c89c6f9c7d25197d (from https://download.pytorch.org/whl/cpu/jinja2/): Requested jinja2 from https://download.pytorch.org/whl/Jinja2-3.1.4-py3-none-any.whl#sha256=bc5dd2abb727a5319567b7a813e6a2e7318c39f4f487cfe6c89c6f9c7d25197d (from torch) has inconsistent Name: expected 'jinja2', but metadata has 'Jinja2'
+#9 6.458   Downloading https://download.pytorch.org/whl/Jinja2-3.1.3-py3-none-any.whl (133 kB)
+#9 6.540      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.2/133.2 kB 1.6 MB/s eta 0:00:00
+#9 6.542 Requirement already satisfied: typing-extensions>=4.10.0 in /usr/local/lib/python3.10/site-packages (from torch) (4.16.0)
+#9 6.800 Collecting mpmath<1.4,>=1.1.0
+#9 6.800   Obtaining dependency information for mpmath<1.4,>=1.1.0 from https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl.metadata
+#9 6.974   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+#9 7.562 Collecting MarkupSafe>=2.0
+#9 7.562   Obtaining dependency information for MarkupSafe>=2.0 from https://download.pytorch.org/whl/markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata
+#9 7.618   Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 7.838 Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl (196.2 MB)
+#9 123.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 196.2/196.2 MB 2.1 MB/s eta 0:00:00
+#9 124.0 Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#9 129.4    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 39.8 kB/s eta 0:00:00
+#9 129.6 Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+#9 185.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 35.3 kB/s eta 0:00:00
+#9 185.5 Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+#9 400.9    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 36.0 kB/s eta 0:00:00
+#9 401.1 Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+#9 408.4    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.0/133.0 kB 24.5 kB/s eta 0:00:00
+#9 409.1 Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+#9 409.2 Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#9 423.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 40.0 kB/s eta 0:00:00
+#9 423.7 Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl (196.2 MB)
+#9 497.9    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 196.2/196.2 MB 3.0 MB/s eta 0:00:00
+#9 498.2 Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#9 506.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 29.1 kB/s eta 0:00:00
+#9 506.2 Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+#9 560.4    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 32.2 kB/s eta 0:00:00
+#9 560.6 Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+#9 722.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 31.4 kB/s eta 0:00:00
+#9 722.6 Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+#9 727.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.0/133.0 kB 29.9 kB/s eta 0:00:00
+#9 728.0 Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+#9 728.3 Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#9 745.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 31.6 kB/s eta 0:00:00
+#9 745.7 Installing collected packages: mpmath, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+#9 754.5 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 754.5 Successfully installed MarkupSafe-3.0.3 filelock-4.1.0 fsspec-2026.9.0 jinja2-3.1.3 mpmath-1.3.0 networkx-3.4.2 sympy-1.14.0 torch-2.14.1+cpu
+#9 755.7 Collecting https://github.com/SecAI-Lab/RAGDefender/archive/ba2a17efba165d45409114df2d70b030ade1e1b8.zip
+#9 758.7   Downloading https://github.com/SecAI-Lab/RAGDefender/archive/ba2a17efba165d45409114df2d70b030ade1e1b8.zip
+#9 1165.1      \ 27.0 MB 87.3 kB/s 0:06:46
+#9 1165.5   Installing build dependencies: started
+#9 1199.1   Installing build dependencies: finished with status 'done'
+#9 1199.1   Getting requirements to build wheel: started
+#9 1199.2   Getting requirements to build wheel: finished with status 'done'
+#9 1199.2   Preparing metadata (pyproject.toml): started
+#9 1199.3   Preparing metadata (pyproject.toml): finished with status 'done'
+#9 1208.2 Collecting numpy>=1.19.0
+#9 1208.9   Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+#9 1552.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 61.3 kB/s eta 0:00:00
+#9 1552.5 Collecting sentence-transformers>=2.2.0
+#9 1552.8   Downloading sentence_transformers-6.3.0-py3-none-any.whl (780 kB)
+#9 1568.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 780.3/780.3 kB 48.2 kB/s eta 0:00:00
+#9 1568.9 Requirement already satisfied: torch>=1.9.0 in /usr/local/lib/python3.10/site-packages (from ragdefender==0.2.0) (2.14.1+cpu)
+#9 1569.8 Collecting tqdm>=4.60.0
+#9 1570.0   Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+#9 1571.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 52.6 kB/s eta 0:00:00
+#9 1575.2 Collecting scikit-learn>=0.24.0
+#9 1575.3   Downloading scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.7 MB)
+#9 1765.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 41.5 kB/s eta 0:00:00
+#9 1777.6 Collecting pandas>=1.2.0
+#9 1777.7   Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+#9 1977.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 107.4 kB/s eta 0:00:00
+#9 1978.5 Collecting transformers>=4.20.0
+#9 1978.6   Downloading transformers-5.20.2-py3-none-any.whl (12.8 MB)
+#9 2120.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 123.6 kB/s eta 0:00:00
+#9 2121.0 Collecting tzdata>=2022.7
+#9 2121.2   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#9 2122.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 203.3 kB/s eta 0:00:00
+#9 2124.0 Collecting pytz>=2020.1
+#9 2124.2   Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#9 2126.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 255.9 kB/s eta 0:00:00
+#9 2126.4 Collecting python-dateutil>=2.8.2
+#9 2126.6   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#9 2127.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 242.2 kB/s eta 0:00:00
+#9 2127.5 Collecting joblib>=1.2.0
+#9 2127.6   Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#9 2129.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 195.5 kB/s eta 0:00:00
+#9 2132.5 Collecting scipy>=1.8.0
+#9 2132.6   Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+#9 2639.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 69.4 kB/s eta 0:00:00
+#9 2639.9 Collecting threadpoolctl>=3.1.0
+#9 2640.0   Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#9 2640.3 Requirement already satisfied: typing_extensions>=4.10.0 in /usr/local/lib/python3.10/site-packages (from sentence-transformers>=2.2.0->ragdefender==0.2.0) (4.16.0)
+#9 2641.2 Collecting huggingface-hub<3.0.0,>=1.3.0
+#9 2641.4   Downloading huggingface_hub-2.5.0-py3-none-any.whl (863 kB)
+#9 2649.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 863.6/863.6 kB 113.7 kB/s eta 0:00:00
+#9 2651.6 Collecting tokenizers>=0.19
+#9 2651.8   Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+#9 2701.8      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 69.5 kB/s eta 0:00:00
+#9 2701.8 Requirement already satisfied: filelock in /usr/local/lib/python3.10/site-packages (from torch>=1.9.0->ragdefender==0.2.0) (4.1.0)
+#9 2701.8 Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.10/site-packages (from torch>=1.9.0->ragdefender==0.2.0) (3.4.2)
+#9 2701.8 Requirement already satisfied: setuptools>=77.0.3 in /usr/local/lib/python3.10/site-packages (from torch>=1.9.0->ragdefender==0.2.0) (79.0.1)
+#9 2701.8 Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from torch>=1.9.0->ragdefender==0.2.0) (3.1.3)
+#9 2701.8 Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.10/site-packages (from torch>=1.9.0->ragdefender==0.2.0) (2026.9.0)
+#9 2701.8 Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/site-packages (from torch>=1.9.0->ragdefender==0.2.0) (1.14.0)
+#9 2702.0 Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.10/site-packages (from transformers>=4.20.0->ragdefender==0.2.0) (6.0.4)
+#9 2703.8 Collecting safetensors>=0.8.0
+#9 2704.0   Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+#9 2712.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 516.0/516.0 kB 60.3 kB/s eta 0:00:00
+#9 2712.5 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from transformers>=4.20.0->ragdefender==0.2.0) (26.3)
+#9 2721.1 Collecting regex>=2025.10.22
+#9 2721.2   Downloading regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (797 kB)
+#9 2735.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 797.6/797.6 kB 57.2 kB/s eta 0:00:00
+#9 2735.6 Collecting typer
+#9 2735.8   Downloading typer-0.29.1-py3-none-any.whl (121 kB)
+#9 2738.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 121.1/121.1 kB 60.7 kB/s eta 0:00:00
+#9 2738.2 Requirement already satisfied: click<9.0.0,>=8.4.2 in /usr/local/lib/python3.10/site-packages (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers>=2.2.0->ragdefender==0.2.0) (8.5.1)
+#9 2739.1 Collecting tomli>=1.1.0
+#9 2739.2   Downloading tomli-2.5.0-py3-none-any.whl (14 kB)
+#9 2740.7 Collecting hf-xet<2.0.0,>=1.6.0
+#9 2740.9   Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+#9 2811.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 61.6 kB/s eta 0:00:00
+#9 2811.4 Collecting httpx2<3,>=2.0.0
+#9 2811.5   Downloading httpx2-2.14.0-py3-none-any.whl (96 kB)
+#9 2813.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 96.9/96.9 kB 70.0 kB/s eta 0:00:00
+#9 2813.3 Collecting cloudpickle>=3.0
+#9 2813.5   Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#9 2814.0 Collecting six>=1.6
+#9 2814.2   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#9 2814.4 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=1.9.0->ragdefender==0.2.0) (1.3.0)
+#9 2814.4 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->torch>=1.9.0->ragdefender==0.2.0) (3.0.3)
+#9 2814.4 Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.10/site-packages (from typer->transformers>=4.20.0->ragdefender==0.2.0) (0.0.6)
+#9 2814.4 Requirement already satisfied: pydantic>=2.5.3 in /usr/local/lib/python3.10/site-packages (from typer->transformers>=4.20.0->ragdefender==0.2.0) (2.14.4)
+#9 2815.2 Collecting rich>=13.8.0
+#9 2815.4   Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+#9 2818.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.7/310.7 kB 112.7 kB/s eta 0:00:00
+#9 2818.5 Collecting shellingham>=1.3.0
+#9 2818.7   Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+#9 2819.1 Collecting httpcore2==2.14.0
+#9 2819.3   Downloading httpcore2-2.14.0-py3-none-any.whl (84 kB)
+#9 2819.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.3/84.3 kB 132.8 kB/s eta 0:00:00
+#9 2819.9 Requirement already satisfied: idna>=3.18 in /usr/local/lib/python3.10/site-packages (from httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers>=2.2.0->ragdefender==0.2.0) (3.20)
+#9 2820.2 Collecting truststore>=0.10
+#9 2820.4   Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+#9 2820.5 Requirement already satisfied: anyio>=4.10 in /usr/local/lib/python3.10/site-packages (from httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers>=2.2.0->ragdefender==0.2.0) (4.16.0)
+#9 2820.5 Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.10/site-packages (from httpcore2==2.14.0->httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers>=2.2.0->ragdefender==0.2.0) (0.16.0)
+#9 2820.5 Requirement already satisfied: typing-inspection>=0.4.4 in /usr/local/lib/python3.10/site-packages (from pydantic>=2.5.3->typer->transformers>=4.20.0->ragdefender==0.2.0) (0.4.5)
+#9 2820.5 Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.10/site-packages (from pydantic>=2.5.3->typer->transformers>=4.20.0->ragdefender==0.2.0) (0.8.0)
+#9 2820.5 Requirement already satisfied: pydantic-core==2.50.5 in /usr/local/lib/python3.10/site-packages (from pydantic>=2.5.3->typer->transformers>=4.20.0->ragdefender==0.2.0) (2.50.5)
+#9 2820.8 Collecting markdown-it-py>=2.2.0
+#9 2821.0   Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+#9 2821.6      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 kB 167.7 kB/s eta 0:00:00
+#9 2822.0 Collecting pygments<3.0.0,>=2.13.0
+#9 2822.2   Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#9 2841.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 66.2 kB/s eta 0:00:00
+#9 2841.0 Requirement already satisfied: exceptiongroup>=1.0.2 in /usr/local/lib/python3.10/site-packages (from anyio>=4.10->httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers>=2.2.0->ragdefender==0.2.0) (1.3.2)
+#9 2841.3 Collecting mdurl~=0.1
+#9 2841.6   Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#9 2842.0 Building wheels for collected packages: ragdefender
+#9 2842.0   Building wheel for ragdefender (pyproject.toml): started
+#9 2842.1   Building wheel for ragdefender (pyproject.toml): finished with status 'done'
+#9 2842.1   Created wheel for ragdefender: filename=ragdefender-0.2.0-py3-none-any.whl size=25589 sha256=a86a8b527d3b129e29214d56bab959f7229d98badad059c183fbd6b03b895657
+#9 2842.1   Stored in directory: /tmp/pip-ephem-wheel-cache-2auxyd76/wheels/8f/19/03/7b4e3431ea67f52136e63043ee8617c6dae324a89f0a593a84
+#9 2842.1 Successfully built ragdefender
+#9 2842.4 Installing collected packages: pytz, tzdata, truststore, tqdm, tomli, threadpoolctl, six, shellingham, safetensors, regex, pygments, numpy, mdurl, hf-xet, cloudpickle, scipy, python-dateutil, markdown-it-py, joblib, httpcore2, scikit-learn, rich, pandas, httpx2, typer, huggingface-hub, tokenizers, transformers, sentence-transformers, ragdefender
+#9 2852.2 Successfully installed cloudpickle-3.1.3 hf-xet-1.8.0 httpcore2-2.14.0 httpx2-2.14.0 huggingface-hub-2.5.0 joblib-1.6.0 markdown-it-py-4.3.0 mdurl-0.1.2 numpy-2.2.6 pandas-2.3.3 pygments-2.21.0 python-dateutil-3.0.0 pytz-2026.6 ragdefender-0.2.0 regex-2026.9.29 rich-15.0.0 safetensors-0.8.0 scikit-learn-1.7.2 scipy-1.15.3 sentence-transformers-6.3.0 shellingham-1.5.4 six-1.17.0 threadpoolctl-3.8.0 tokenizers-0.23.3 tomli-2.5.0 tqdm-4.70.1 transformers-5.20.2 truststore-0.10.5 typer-0.29.1 tzdata-2026.6
+#9 2852.2 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 2853.1 
+#9 2853.1 [notice] A new release of pip is available: 23.0.1 -> 26.3
+#9 2853.1 [notice] To update, run: pip install --upgrade pip
+#9 DONE 2853.8s
+
+#10 [5/6] COPY service /app/service
+#10 DONE 0.1s
+
+#11 [6/6] RUN if [ "1" = "1" ]; then       GUARD=ragdefender python -c "from ragdefender import RAGDefender; d=RAGDefender(task_type='single_hop'); d.defend('q',['a b c','a b d','x y z'],return_indices=True); print('embedder cached')";     fi
+#11 3.976 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+#11 42.39 Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 19938.77it/s]
+#11 46.74 Traceback (most recent call last):
+#11 46.74   File "<string>", line 1, in <module>
+#11 46.74   File "/usr/local/lib/python3.10/site-packages/ragdefender/defender.py", line 160, in defend
+#11 46.74     n_adv = self._clustering.estimate_n_adv(R, embeddings=embeddings)
+#11 46.74   File "/usr/local/lib/python3.10/site-packages/ragdefender/grouping/clustering.py", line 40, in estimate_n_adv
+#11 46.74     n_tfidf = self._n_tfidf(R)
+#11 46.74   File "/usr/local/lib/python3.10/site-packages/ragdefender/grouping/clustering.py", line 65, in _n_tfidf
+#11 46.74     X = tfidf.fit_transform(R)
+#11 46.74   File "/usr/local/lib/python3.10/site-packages/sklearn/feature_extraction/text.py", line 2105, in fit_transform
+#11 46.74     X = super().fit_transform(raw_documents)
+#11 46.74   File "/usr/local/lib/python3.10/site-packages/sklearn/base.py", line 1365, in wrapper
+#11 46.74     return fit_method(estimator, *args, **kwargs)
+#11 46.74   File "/usr/local/lib/python3.10/site-packages/sklearn/feature_extraction/text.py", line 1377, in fit_transform
+#11 46.74     vocabulary, X = self._count_vocab(raw_documents, self.fixed_vocabulary_)
+#11 46.74   File "/usr/local/lib/python3.10/site-packages/sklearn/feature_extraction/text.py", line 1283, in _count_vocab
+#11 46.74     raise ValueError(
+#11 46.74 ValueError: empty vocabulary; perhaps the documents only contain stop words
+#11 ERROR: process "/bin/sh -c if [ \"$WITH_RAGDEFENDER\" = \"1\" ]; then       GUARD=ragdefender python -c \"from ragdefender import RAGDefender; d=RAGDefender(task_type='single_hop'); d.defend('q',['a b c','a b d','x y z'],return_indices=True); print('embedder cached')\";     fi" did not complete successfully: exit code: 1
+------
+ > [6/6] RUN if [ "1" = "1" ]; then       GUARD=ragdefender python -c "from ragdefender import RAGDefender; d=RAGDefender(task_type='single_hop'); d.defend('q',['a b c','a b d','x y z'],return_indices=True); print('embedder cached')";     fi:
+46.74     X = tfidf.fit_transform(R)
+46.74   File "/usr/local/lib/python3.10/site-packages/sklearn/feature_extraction/text.py", line 2105, in fit_transform
+46.74     X = super().fit_transform(raw_documents)
+46.74   File "/usr/local/lib/python3.10/site-packages/sklearn/base.py", line 1365, in wrapper
+46.74     return fit_method(estimator, *args, **kwargs)
+46.74   File "/usr/local/lib/python3.10/site-packages/sklearn/feature_extraction/text.py", line 1377, in fit_transform
+46.74     vocabulary, X = self._count_vocab(raw_documents, self.fixed_vocabulary_)
+46.74   File "/usr/local/lib/python3.10/site-packages/sklearn/feature_extraction/text.py", line 1283, in _count_vocab
+46.74     raise ValueError(
+46.74 ValueError: empty vocabulary; perhaps the documents only contain stop words
+------
+Dockerfile:22
+--------------------
+  21 |     # Pre-download the default embedder at build time so container start does not need internet.
+  22 | >>> RUN if [ "$WITH_RAGDEFENDER" = "1" ]; then \
+  23 | >>>       GUARD=ragdefender python -c "from ragdefender import RAGDefender; d=RAGDefender(task_type='single_hop'); d.defend('q',['a b c','a b d','x y z'],return_indices=True); print('embedder cached')"; \
+  24 | >>>     fi
+  25 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c if [ \"$WITH_RAGDEFENDER\" = \"1\" ]; then       GUARD=ragdefender python -c \"from ragdefender import RAGDefender; d=RAGDefender(task_type='single_hop'); d.defend('q',['a b c','a b d','x y z'],return_indices=True); print('embedder cached')\";     fi" did not complete successfully: exit code: 1
