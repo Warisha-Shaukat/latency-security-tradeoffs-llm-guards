@@ -3,3 +3,4 @@ results
 tests
 docs
 **/__pycache__
+models/paraphrase

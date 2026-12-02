@@ -1,0 +1,20 @@
+{
+  "parity": {
+    "texts": 1503,
+    "fp32_onnx": {
+      "max_abs_diff": 1.389533281326294e-06,
+      "cosine_mean": 1.0,
+      "cosine_min": 0.9999997615814209,
+      "norm_ratio_mean": 1.0
+    },
+    "int8": {
+      "max_abs_diff": 0.39254623651504517,
+      "cosine_mean": 0.9560588002204895,
+      "cosine_min": 0.9041627049446106,
+      "norm_ratio_mean": 0.9907509088516235
+    },
+    "pytorch_mean_norm": 4.695018644738974
+  },
+  "patch": "applied to the real main.py, compiles, second application refused",
+  "precheck_mechanics": "ran with fake corpus, 180 rows written"
+}

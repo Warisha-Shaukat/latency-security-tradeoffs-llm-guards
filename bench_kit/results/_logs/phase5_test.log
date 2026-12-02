@@ -1,0 +1,34 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/paraphrase-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1187.58it/s]
+{
+  "texts": 1503,
+  "fp32_onnx": {
+    "max_abs_diff": 1.389533281326294e-06,
+    "cosine_mean": 1.0,
+    "cosine_min": 0.9999997615814209,
+    "norm_ratio_mean": 1.0
+  },
+  "int8": {
+    "max_abs_diff": 0.39254623651504517,
+    "cosine_mean": 0.9560588002204895,
+    "cosine_min": 0.9041627049446106,
+    "norm_ratio_mean": 0.9907509088516235
+  },
+  "pytorch_mean_norm": 4.695018644738974
+}
+patched /tmp/artifacts/main.py
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/paraphrase-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2505.15it/s]
+nq additional 0 done
+nq additional 5 done
+nq additional 15 done
+nq additional 25 done
+hotpotqa additional 0 done
+hotpotqa additional 2 done
+hotpotqa additional 6 done
+hotpotqa additional 10 done
+msmarco additional 0 done
+msmarco additional 2 done
+msmarco additional 6 done
+msmarco additional 10 done
+PHASE5_PREP_OK

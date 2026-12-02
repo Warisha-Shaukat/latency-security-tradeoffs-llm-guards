@@ -55,11 +55,21 @@ def main():
     ap.add_argument("--attn", choices=["sdpa", "eager"], default="sdpa", help="attention implementation to trace")
     ap.add_argument("--per-channel", action="store_true", help="per-channel INT8 weights (variant, not the default)")
     ap.add_argument("--suffix", default="", help="added to the INT8 file name, e.g. _perchannel")
+    ap.add_argument("--model", default="", help="another SentenceTransformer (Phase 5: paraphrase-MiniLM-L6-v2); "
+                    "default: the guard's embedder")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    st_model = load_embedder(DEFAULT_EMBEDDER, device="cpu")
+    if a.model:
+        from sentence_transformers import SentenceTransformer
+
+        st_model = SentenceTransformer(a.model, device="cpu")
+    else:
+        st_model = load_embedder(DEFAULT_EMBEDDER, device="cpu")
+    # What happens after the transformer; whoever runs the ONNX file has to repeat it.
+    pooling = st_model[1].get_config_dict()
+    modules = [type(m).__name__ for m in st_model]
     hf = getattr(st_model[0], "auto_model", None) or st_model[0].model
     hf = hf.eval()
     if a.attn != "sdpa":
@@ -129,6 +139,8 @@ def main():
                          f"checks={checks}")
 
     info = {
+        "model": a.model or str(DEFAULT_EMBEDDER), "modules": modules, "pooling": pooling,
+        "normalize": "Normalize" in modules,
         "exporter": exporter, "opset": a.opset, "max_seq_length": max_len,
         "quantization": {"function": "onnxruntime.quantization.quantize_dynamic", "weight_type": "QInt8",
                          "per_channel": a.per_channel},
