@@ -79,3 +79,11 @@ bash bench/gate2_matrix.sh   # attribution matrix, see the script for the exact 
 docker run --rm --network none -e HF_HUB_OFFLINE=1 -v "<kit>:/kit" -v "<RAGDefender artifacts>:/data:ro" -w /app -e PYTHONPATH=/app ragbench-bqg-dev python /kit/bench/quant_quality.py
 bash bench/gate2_service.sh
 docker run --rm --network none -v "<kit>:/kit" python:3.12-slim python -I /kit/bench/gate2_report.py
+
+# Phase 3 (2026-12-02), second laptop
+docker build -f Dockerfile.bqg-torch -t ragbench-bqg-torch .
+docker build --progress=plain -f Dockerfile.bqg -t ragbench-bqg-int8 .
+docker build --progress=plain -f Dockerfile.bqg --build-arg ONNX_FILE=minilm_fp32.onnx -t ragbench-bqg-fp32 .
+docker run --rm --network none -v "<kit>:/kit:ro" python:3.12-slim python -m unittest discover -s /kit/tests -p test_phase3.py -v
+bash bench/gate3_checks.sh                 # smoke step failed on locust 2.47.0, see TROUBLESHOOTING
+SMOKE_ONLY=1 bash bench/gate3_checks.sh    # after switching the in-container check to 2.46.0

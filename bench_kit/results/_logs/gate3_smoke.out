@@ -1,0 +1,15 @@
+=== smoke
+
+[notice] A new release of pip is available: 23.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+base rc=0
+A rc=0
+B rc=0
+AB rc=0
+fp32 rc=0
+smoke_base: PASS
+smoke_A: PASS
+smoke_B: PASS
+smoke_AB: PASS
+smoke_fp32: PASS
+GATE3_DONE

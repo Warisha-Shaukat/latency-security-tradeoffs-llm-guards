@@ -1,0 +1,15 @@
+[smoke_fp32] run 1: starting service (local)
+[smoke_fp32] run 1: healthy -> {'status': 'ok', 'guard': 'bqg', 'task_type': 'single_hop', 'embedder': 'default', 'guard_lock': True, 'pid': 14, 'rss_mb': 307.0, 'ragdefender_version': '0.2.0', 'bqg_batch': False, 'bqg_int8': True, 'bqg_embedder': 'minilm_fp32.onnx', 'torch_loaded': False, 'batch_window_ms': 5.0, 'max_batch': 8}
+[smoke_fp32] run 1: done in 15.7 s (locust rc=0)
+Cells are mean over runs (min-max). Latency = client-measured end to end.
+
+| config | runs | requests | failed | p50 ms | p95 ms | p99 ms | req/s | guard ms | queue ms | CPU % | peak MB |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| smoke_fp32 | 1 | 188 | 0 | 275.2 (275.2-275.2) | 339.5 (339.5-339.5) | 430.2 (430.2-430.2) | 13.2 (13.2-13.2) | 44.5 (44.5-44.5) | 17.2 (17.2-17.2) | 140.5 (140.5-140.5) | 311 (311-311) |
+
+### smoke_fp32  (local, guard=bqg, steady; cpus=2.0, mem=4g)
+
+| run | requests | failed | p50 ms | p95 ms | p99 ms | max ms | req/s | guard ms | queue ms | CPU % | peak MB | adv removed | benign removed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 188 | 0 | 275.2 | 339.5 | 430.2 | 463.3 | 13.2 | 44.5 | 17.2 | 140.5 | 311 | 51% | 268 |
+

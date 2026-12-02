@@ -1,0 +1,15 @@
+[smoke_base] run 1: starting service (local)
+[smoke_base] run 1: healthy -> {'status': 'ok', 'guard': 'ragdefender', 'task_type': 'single_hop', 'embedder': 'default', 'guard_lock': True, 'pid': 14, 'rss_mb': 538.6, 'ragdefender_version': '0.2.0'}
+[smoke_base] run 1: done in 15.4 s (locust rc=0)
+Cells are mean over runs (min-max). Latency = client-measured end to end.
+
+| config | runs | requests | failed | p50 ms | p95 ms | p99 ms | req/s | guard ms | queue ms | CPU % | peak MB |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| smoke_base | 1 | 172 | 0 | 310.1 (310.1-310.1) | 439.1 (439.1-439.1) | 595.4 (595.4-595.4) | 12.0 (12.0-12.0) | 65.5 (65.5-65.5) | 34.7 (34.7-34.7) | 152.5 (152.5-152.5) | 575 (575-575) |
+
+### smoke_base  (local, guard=ragdefender, steady; cpus=2.0, mem=4g)
+
+| run | requests | failed | p50 ms | p95 ms | p99 ms | max ms | req/s | guard ms | queue ms | CPU % | peak MB | adv removed | benign removed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 172 | 0 | 310.1 | 439.1 | 595.4 | 637.6 | 12.0 | 65.5 | 34.7 | 152.5 | 575 | 51% | 249 |
+

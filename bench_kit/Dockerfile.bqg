@@ -1,0 +1,23 @@
+# PyTorch-free BQG image (component B). Needs ragbench:latest (the baseline image) already built.
+#   docker build -f Dockerfile.bqg -t ragbench-bqg-int8 .
+#   docker build -f Dockerfile.bqg --build-arg ONNX_FILE=minilm_fp32.onnx -t ragbench-bqg-fp32 .
+#
+# Removing torch in a layer on top of ragbench would not make the image smaller (the lower layers keep it),
+# so the packages are cleaned in a first stage and only the result is copied onto a fresh Python base.
+# Only onnxruntime and its small dependencies are downloaded; RAGDefender and numpy etc. come from ragbench.
+FROM ragbench:latest AS build
+ENV PIP_DEFAULT_TIMEOUT=300 PIP_RETRIES=10
+RUN pip install onnxruntime==1.23.2 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==25.12.19 protobuf==7.36.2
+# sympy is declared by onnxruntime but not needed to run a model.
+RUN pip uninstall -y torch sentence-transformers transformers safetensors sympy mpmath networkx
+
+FROM python:3.10-slim
+ENV PIP_NO_CACHE_DIR=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
+WORKDIR /app
+COPY --from=build /usr/local/lib/python3.10/site-packages /usr/local/lib/python3.10/site-packages
+COPY service /app/service
+ARG ONNX_FILE=minilm_int8.onnx
+COPY models/${ONNX_FILE} models/tokenizer.json /app/models/
+ENV BQG_ONNX_FILE=${ONNX_FILE}
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "service.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

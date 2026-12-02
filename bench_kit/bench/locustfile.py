@@ -20,7 +20,8 @@ THINK_MIN = float(os.environ.get("THINK_MIN_MS", "50")) / 1000.0
 THINK_MAX = float(os.environ.get("THINK_MAX_MS", "150")) / 1000.0
 
 COLUMNS = ["t", "latency_ms", "ok", "status", "users", "guard", "n_in", "n_kept", "n_adv",
-           "removed_adv", "removed_benign", "guard_wait_ms", "guard_ms", "server_total_ms"]
+           "removed_adv", "removed_benign", "guard_wait_ms", "guard_ms", "server_total_ms",
+           "batch_size", "batch_wait_ms"]
 _rows = []
 
 
@@ -51,6 +52,7 @@ class RagUser(HttpUser):
             info.get("guard", ""), info.get("n_in", ""), info.get("n_kept", ""), info.get("n_adv", ""),
             info.get("removed_adv", ""), info.get("removed_benign", ""),
             info.get("guard_wait_ms", ""), info.get("guard_ms", ""), info.get("server_total_ms", ""),
+            info.get("batch_size", ""), info.get("batch_wait_ms", ""),
         ])
 
 

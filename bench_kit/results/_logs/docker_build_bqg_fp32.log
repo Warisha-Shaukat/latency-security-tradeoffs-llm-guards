@@ -1,0 +1,58 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.bqg
+#1 transferring dockerfile: 1.48kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ragbench:latest
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.10-slim
+#3 DONE 1.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 80B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/5] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#5 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#5 DONE 0.1s
+
+#6 [build 1/3] FROM docker.io/library/ragbench:latest@sha256:476045fe996d39bc02be52b9748639525ee93cadf371a5cd9a7d48beba98daeb
+#6 resolve docker.io/library/ragbench:latest@sha256:476045fe996d39bc02be52b9748639525ee93cadf371a5cd9a7d48beba98daeb 0.1s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 90.34MB 5.0s done
+#7 DONE 5.0s
+
+#8 [stage-1 2/5] WORKDIR /app
+#8 CACHED
+
+#9 [build 2/3] RUN pip install onnxruntime==1.23.2 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==25.12.19 protobuf==7.36.2
+#9 CACHED
+
+#10 [build 3/3] RUN pip uninstall -y torch sentence-transformers transformers safetensors sympy mpmath networkx
+#10 CACHED
+
+#11 [stage-1 3/5] COPY --from=build /usr/local/lib/python3.10/site-packages /usr/local/lib/python3.10/site-packages
+#11 CACHED
+
+#12 [stage-1 4/5] COPY service /app/service
+#12 CACHED
+
+#13 [stage-1 5/5] COPY models/minilm_fp32.onnx models/tokenizer.json /app/models/
+#13 DONE 0.6s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 5.3s done
+#14 exporting manifest sha256:373348f80fa16bf1ebf3a0a7ced16eeee5b5a5bcaacc07983e7d9c4b3a066b03 0.0s done
+#14 exporting config sha256:dd67633acc7a91179d900c152ca816005fb7d4e473f74d58075a3ff825073c98 0.0s done
+#14 exporting attestation manifest sha256:f3d50cb38e9ff8aeaa34daf9b4348e19d18c191ce1dc7b5df433a726d841a222
+#14 exporting attestation manifest sha256:f3d50cb38e9ff8aeaa34daf9b4348e19d18c191ce1dc7b5df433a726d841a222 0.0s done
+#14 exporting manifest list sha256:b1404096727655298b72447ccdba6cd638e588cd3e1d129f52a988aa0c66f53d 0.0s done
+#14 naming to docker.io/library/ragbench-bqg-fp32:latest done
+#14 unpacking to docker.io/library/ragbench-bqg-fp32:latest
+#14 unpacking to docker.io/library/ragbench-bqg-fp32:latest 0.9s done
+#14 DONE 6.5s
