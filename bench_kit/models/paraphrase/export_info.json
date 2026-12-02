@@ -1,0 +1,75 @@
+{
+  "model": "paraphrase-MiniLM-L6-v2",
+  "modules": [
+    "Transformer",
+    "Pooling"
+  ],
+  "pooling": {
+    "embedding_dimension": 384,
+    "pooling_mode": "mean",
+    "include_prompt": true
+  },
+  "normalize": false,
+  "exporter": "torch.onnx.export(dynamo=True)",
+  "opset": 17,
+  "max_seq_length": 128,
+  "quantization": {
+    "function": "onnxruntime.quantization.quantize_dynamic",
+    "weight_type": "QInt8",
+    "per_channel": false
+  },
+  "attention_implementation": "sdpa",
+  "fp32_vs_torch_max_abs_token_diff": 4.589557647705078e-06,
+  "fp32_vs_torch_checks": [
+    {
+      "batch": 1,
+      "seq": 3,
+      "max_abs_token_diff": 1.6093254089355469e-06
+    },
+    {
+      "batch": 1,
+      "seq": 10,
+      "max_abs_token_diff": 4.589557647705078e-06
+    },
+    {
+      "batch": 4,
+      "seq": 126,
+      "max_abs_token_diff": 4.291534423828125e-06
+    },
+    {
+      "batch": 5,
+      "seq": 128,
+      "max_abs_token_diff": 3.933906555175781e-06
+    },
+    {
+      "batch": 9,
+      "seq": 10,
+      "max_abs_token_diff": 3.2782554626464844e-06
+    },
+    {
+      "batch": 1,
+      "seq": 128,
+      "max_abs_token_diff": 3.516674041748047e-06
+    }
+  ],
+  "files": {
+    "minilm_fp32.onnx": {
+      "bytes": 90315744,
+      "sha256": "4b35682b0d4fb8e4f742ac321c2ff4edd6849b0b985c9946dabf00cfd814c3f5"
+    },
+    "minilm_int8.onnx": {
+      "bytes": 22731667,
+      "sha256": "67ce0143fb49e42005eaaa9200463590919e946f1e3dfe858f3d965cd95be473"
+    },
+    "tokenizer.json": {
+      "bytes": 711396,
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    }
+  },
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.23.2",
+    "numpy": "2.2.6"
+  }
+}

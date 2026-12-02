@@ -87,3 +87,8 @@ docker build --progress=plain -f Dockerfile.bqg --build-arg ONNX_FILE=minilm_fp3
 docker run --rm --network none -v "<kit>:/kit:ro" python:3.12-slim python -m unittest discover -s /kit/tests -p test_phase3.py -v
 bash bench/gate3_checks.sh                 # smoke step failed on locust 2.47.0, see TROUBLESHOOTING
 SMOKE_ONLY=1 bash bench/gate3_checks.sh    # after switching the in-container check to 2.46.0
+
+# Phase 5 preparation (2026-12-02), second laptop
+docker run -e HF_HOME=/kit/models/paraphrase/hf -v "<kit>:/kit" ragbench-bqg-dev python -c "snapshot_download('sentence-transformers/paraphrase-MiniLM-L6-v2', ...)"
+docker run ... --network none ragbench-bqg-dev python /kit/bench/export_onnx.py --out /kit/models/paraphrase --model paraphrase-MiniLM-L6-v2
+docker run ... --network none -v "<artifacts>:/art:ro" ragbench-bqg-dev python /kit/phase5/test_local.py

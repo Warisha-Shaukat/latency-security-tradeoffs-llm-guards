@@ -7,3 +7,6 @@ models/minilm_int8_perchannel.onnx
 .venv/
 _g.txt
 _t.txt
+# Phase 5: download cache and the regenerable FP32 export
+models/paraphrase/hf/
+models/paraphrase/minilm_fp32.onnx

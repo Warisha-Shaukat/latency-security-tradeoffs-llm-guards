@@ -103,3 +103,12 @@ Full tables: `results/gate2/SUMMARY.md`. Scripts: `bench/export_onnx.py`, `bench
 
 ### INT8 decisions depend on batching
 With INT8, batched and serial runs remove different passages in 503 of 2,000 requests (default set) and 584 of 2,000 (mixed set); the Phase 2 files show the same counts. A likely reason is that dynamic quantization derives activation scales from the whole input batch (not tested separately). So under A+B a request's decision can depend on which other requests share its batch. The PyTorch embedder with batching (+A) showed no mismatches. FP32 ONNX with batching has not been checked and is not one of the five systems.
+
+## Phase 5 preparation (2026-12-02); the Colab runs have not been done
+
+- The pipeline (`artifacts/main.py` at `ba2a17e`) uses `paraphrase-MiniLM-L6-v2`: mean pooling, **no** normalisation, 128 tokens. Exported with `bench/export_onnx.py --model paraphrase-MiniLM-L6-v2` into `models/paraphrase/` (same INT8 setting: dynamic, QInt8, per-tensor).
+- `phase5/bqg_st.py` replaces only the embedder (`BQG_ONNX_DIR`); `phase5/patch_main.py` edits `main.py` in three places (import, embedder line, one decision log line). Grouping and filtering are the pipeline's own.
+- `phase5/precheck_defense.py`: filtering step only on the real corpora, for PyTorch, ONNX FP32 and INT8.
+- Local checks (`phase5/test_local.py`, `results/phase5_prep/local_checks.json`): on 1,503 texts ONNX FP32 differs from PyTorch by at most 1.4e-6; INT8 cosine mean 0.956, minimum 0.904. The patch applies to the real `main.py` and compiles. The precheck runs end to end with a **fake** corpus and stand-in modules; it has not run in the Colab environment.
+- No batching across questions in this pipeline: each `encode` call holds one question's passages (in groups of 32, longest first, as SentenceTransformer does). INT8 results still depend on which passages share a group.
+- Instructions: `phase5/PHASE5_COLAB.md`. Package: `bqg_phase5.zip`.
