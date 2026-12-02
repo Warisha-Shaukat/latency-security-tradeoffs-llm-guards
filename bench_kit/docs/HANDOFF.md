@@ -9,7 +9,7 @@ Read this first, then `docs/BQG_NOTES.md`. The task brief is `C:\Users\hp\Downlo
 | 0 profile | done, GATE 0 passed | `docs/BQG_PROFILE.md`, `results/profile/` |
 | 1 component A (batching) | done, GATE 1 passed | `results/gate1/`, `tests/test_bqg.py` |
 | 2 component B (INT8) | done, GATE 2 reported, **waiting for your answers** (section 4) | `results/gate2/SUMMARY.md` |
-| 3 integration | **not started** (estimate 1.5-2 h) | |
+| 3 integration | done; package for the partner in `Downloads/bench_kit_bqg.zip` | `docs/BQG_NOTES.md`, `results/gate3/` |
 | 4 service benchmarks | not started; **runs on your partner's laptop** | |
 | 5 defense quality (Colab T4) | not started | |
 
@@ -39,6 +39,8 @@ The NumPy replacement for PyTorch's `cos_sim` changed no decisions (100%), and P
 - Keep 256 tokens. Keep the INT8 setting chosen before measuring (per-tensor); per-channel is a labelled variant only.
 - Try to drop PyTorch with a NumPy stand-in and keep it only if decisions match (they did).
 - Claims 2 and 3 (identical numbers to claim 1): **parked** by you; do not raise or use in the paper until you return to it. Start with the commit in the Colab metadata.
+
+**Update after Phase 3:** ONNX FP32 is in Phase 4 as the fifth system. With INT8, decisions depend on batching (`docs/BQG_NOTES.md`, Phase 3). Next step is Phase 4 with `docs/PARTNER_RUN_BQG.md`; section 5's Phase 3 text and questions 1 and 3 below are settled.
 
 ## 4. Open questions waiting for you
 1. Add **ONNX FP32** as a fifth Phase 4 system (about 25 more minutes on the partner's laptop)? Recommended: it is faster and gives identical decisions.

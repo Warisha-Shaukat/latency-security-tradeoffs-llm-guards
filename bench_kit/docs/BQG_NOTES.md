@@ -85,3 +85,21 @@ Full tables: `results/gate2/SUMMARY.md`. Scripts: `bench/export_onnx.py`, `bench
 ### Caveats
 - Agreement is measured on synthetic, templated passages that are near-paraphrases of each other, and says nothing about detection accuracy. Real passages are Phase 5.
 - INT8 and FP32 ONNX figures come from the development image with torch blocked, not a built torch-free image.
+
+## Phase 3: integration (2026-12-02)
+
+- `bench/run_experiment.py`: `--guard bqg` with `--bqg-batch`, `--bqg-int8`, `--bqg-fp32onnx` (ONNX FP32, sets `BQG_INT8=1` and `BQG_ONNX_FILE`), `--batch-window-ms`, `--max-batch`, `--image`. It stops if `/health` does not report the requested configuration. Baseline guards get the same image, environment and labels as before. New in `meta.json`: `image`.
+- `bench/locustfile.py`: extra columns `batch_size`, `batch_wait_ms` (empty for the baseline). `bench/summarize.py` is unchanged (it picks up new labels by itself).
+- `/health` for `GUARD=bqg` adds `bqg_embedder` and `torch_loaded`.
+- Images: `Dockerfile.bqg-torch` (+A: baseline image plus current `service/`), `Dockerfile.bqg` (PyTorch-free; two stages, because uninstalling torch in a layer on `ragbench` would not shrink the image). One image per model file. Added: onnxruntime 1.23.2, coloredlogs 15.0.1, humanfriendly 10.0, flatbuffers 25.12.19, protobuf 7.36.2. Removed: torch, sentence-transformers, transformers, safetensors, sympy, mpmath, networkx. The final stage uses the `python:3.10-slim` of the build day.
+- Image sizes on the second laptop (`docker image inspect`, bytes/1e6): ragbench 2163, bqg-torch 2163, bqg-int8 861, bqg-fp32 997.
+- New: `run_bqg.sh`, `bench/check_smoke.py`, `bench/measure_startup_bqg.py`, `bench/gate3_checks.sh`, `tests/test_phase3.py`, `docs/PARTNER_RUN_BQG.md`.
+
+### Checks (`results/gate3/`)
+- 21 unit tests pass in `ragbench-bqg-torch`.
+- +A image, 2,000 requests per set: 0 mismatches against the baseline (both sets).
+- INT8 image (serial and batched) and FP32 image (serial): removed sets equal to the Phase 2 development-image runs in every row. FP32 image: 100% identical to the baseline on both sets. torch, transformers and sentence-transformers are not installed in either image.
+- Smoke run of baseline, A, B, AB, fp32 through `run_experiment.py --mode local` inside the images with Locust 2.46.0, 5 users, 15 s: all PASS. Wiring only; the timings are not results. Docker mode of the runner is covered by unit tests only.
+
+### INT8 decisions depend on batching
+With INT8, batched and serial runs remove different passages in 503 of 2,000 requests (default set) and 584 of 2,000 (mixed set); the Phase 2 files show the same counts. A likely reason is that dynamic quantization derives activation scales from the whole input batch (not tested separately). So under A+B a request's decision can depend on which other requests share its batch. The PyTorch embedder with batching (+A) showed no mismatches. FP32 ONNX with batching has not been checked and is not one of the five systems.

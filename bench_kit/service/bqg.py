@@ -228,11 +228,13 @@ class BQGGuard:
         import os
 
         self.batch, self.int8 = batch, int8
+        self.embedder_file = "torch"
         self.window_ms, self.max_batch = window_ms, max_batch
         if backend is None and int8:
             # BQG_MODEL_DIR holds minilm_int8.onnx and tokenizer.json (written by bench/export_onnx.py).
             d = model_dir or os.getenv("BQG_MODEL_DIR", "/app/models")
             f = onnx_file or os.getenv("BQG_ONNX_FILE", "minilm_int8.onnx")
+            self.embedder_file = f
             for p in (os.path.join(d, f), os.path.join(d, "tokenizer.json")):
                 if not os.path.exists(p):
                     raise FileNotFoundError(f"BQG_INT8=1 needs {p}; create it with bench/export_onnx.py")
@@ -266,7 +268,11 @@ class BQGGuard:
         return await asyncio.to_thread(self._serial, query, texts)
 
     def info(self):
-        return {"bqg_batch": self.batch, "bqg_int8": self.int8, "batch_window_ms": self.window_ms,
+        import sys
+
+        # bqg_int8 means "ONNX embedder in use" (BQG_INT8=1); bqg_embedder says which model file it runs.
+        return {"bqg_batch": self.batch, "bqg_int8": self.int8, "bqg_embedder": self.embedder_file,
+                "torch_loaded": sys.modules.get("torch") is not None, "batch_window_ms": self.window_ms,
                 "max_batch": self.max_batch}
 
     def close(self):

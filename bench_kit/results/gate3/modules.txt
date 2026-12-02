@@ -1,0 +1,2 @@
+ragbench-bqg-int8 {'torch': False, 'transformers': False, 'sentence_transformers': False, 'onnxruntime': True}
+ragbench-bqg-fp32 {'torch': False, 'transformers': False, 'sentence_transformers': False, 'onnxruntime': True}

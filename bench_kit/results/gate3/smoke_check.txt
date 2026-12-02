@@ -1,0 +1,5 @@
+smoke_base: PASS
+smoke_A: PASS
+smoke_B: PASS
+smoke_AB: PASS
+smoke_fp32: PASS

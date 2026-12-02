@@ -1,0 +1,15 @@
+[smoke_AB] run 1: starting service (local)
+[smoke_AB] run 1: healthy -> {'status': 'ok', 'guard': 'bqg', 'task_type': 'single_hop', 'embedder': 'default', 'guard_lock': True, 'pid': 14, 'rss_mb': 247.0, 'ragdefender_version': '0.2.0', 'bqg_batch': True, 'bqg_int8': True, 'bqg_embedder': 'minilm_int8.onnx', 'torch_loaded': False, 'batch_window_ms': 5.0, 'max_batch': 8}
+[smoke_AB] run 1: done in 15.6 s (locust rc=0)
+Cells are mean over runs (min-max). Latency = client-measured end to end.
+
+| config | runs | requests | failed | p50 ms | p95 ms | p99 ms | req/s | guard ms | queue ms | CPU % | peak MB |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| smoke_AB | 1 | 198 | 0 | 257.1 (257.1-257.1) | 301.8 (301.8-301.8) | 403.5 (403.5-403.5) | 14.1 (14.1-14.1) | 31.6 (31.6-31.6) | 9.4 (9.4-9.4) | 119.2 (119.2-119.2) | 270 (270-270) |
+
+### smoke_AB  (local, guard=bqg, steady; cpus=2.0, mem=4g)
+
+| run | requests | failed | p50 ms | p95 ms | p99 ms | max ms | req/s | guard ms | queue ms | CPU % | peak MB | adv removed | benign removed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 198 | 0 | 257.1 | 301.8 | 403.5 | 418.9 | 14.1 | 31.6 | 9.4 | 119.2 | 270 | 45% | 315 |
+

@@ -1,0 +1,4 @@
+# Image for +A (batching with the baseline's PyTorch embedder): the baseline image with the current service/ code.
+# Downloads nothing.   docker build -f Dockerfile.bqg-torch -t ragbench-bqg-torch .
+FROM ragbench:latest
+COPY service /app/service

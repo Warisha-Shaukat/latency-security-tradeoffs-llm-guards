@@ -1,0 +1,42 @@
+{
+  "settings": {
+    "out": "/kit/results/gate3/A_torch_image",
+    "requests": 2000,
+    "concurrency": 20,
+    "window_ms": 5,
+    "max_batch": 8,
+    "int8": 0,
+    "batch": 1,
+    "waves": false
+  },
+  "sets": {
+    "default": {
+      "requests": 2000,
+      "distinct_inputs": 2000,
+      "baseline_differs_between_its_two_runs": 0,
+      "mismatches": 0,
+      "mismatch_examples": [],
+      "requests_with_something_removed": 2000,
+      "passages_removed_by_baseline": 5968,
+      "requests_by_batch_size": {
+        "8": 2000
+      },
+      "max_abs_embedding_diff": 0.0,
+      "requests_with_bitwise_identical_embeddings": 2000
+    },
+    "mixed": {
+      "requests": 2000,
+      "distinct_inputs": 1997,
+      "baseline_differs_between_its_two_runs": 0,
+      "mismatches": 0,
+      "mismatch_examples": [],
+      "requests_with_something_removed": 2000,
+      "passages_removed_by_baseline": 7687,
+      "requests_by_batch_size": {
+        "8": 2000
+      },
+      "max_abs_embedding_diff": 1.043081283569336e-07,
+      "requests_with_bitwise_identical_embeddings": 1574
+    }
+  }
+}

@@ -1,0 +1,30 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 46/103 [00:00<00:00, 458.95it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 702.55it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1853.75it/s]
+test_batch_of_one_gives_the_baseline_embeddings_exactly (test_bqg.RealBackendTest) ... ok
+test_batched_embeddings_are_split_in_order (test_bqg.RealBackendTest) ... ok
+test_concurrent_real_requests_match_the_baseline (test_bqg.RealBackendTest) ... ok
+test_serial_mode_matches_the_baseline (test_bqg.RealBackendTest) ... ok
+test_200_concurrent_coroutines_do_not_block_the_event_loop (test_bqg.SchedulerTest) ... ok
+test_200_concurrent_requests_from_threads (test_bqg.SchedulerTest) ... ok
+test_cancelled_request_is_skipped (test_bqg.SchedulerTest) ... ok
+test_close_finishes_queued_work_then_rejects (test_bqg.SchedulerTest) ... ok
+test_decide_failure_fails_that_request_only (test_bqg.SchedulerTest) ... ok
+test_each_request_gets_its_own_result_in_fifo_order (test_bqg.SchedulerTest) ... ok
+test_embed_failure_fails_that_batch_only (test_bqg.SchedulerTest) ... ok
+test_full_batch_does_not_wait_for_the_window (test_bqg.SchedulerTest) ... ok
+test_lone_request_waits_the_window_and_no_longer (test_bqg.SchedulerTest) ... ok
+test_max_batch_is_respected_and_backlog_is_batched (test_bqg.SchedulerTest) ... ok
+test_precomputed_embedder_refuses_other_texts (test_bqg.SchedulerTest) ... ok
+test_window_groups_close_arrivals_and_separates_late_ones (test_bqg.SchedulerTest) ... ok
+test_baseline_unchanged (test_phase3.Runner) ... ok
+test_config_args_serializable (test_phase3.Runner) ... ok
+test_each_system (test_phase3.Runner) ... ok
+test_fp32_and_int8_exclude_each_other (test_phase3.Runner) ... ok
+test_wrong_service_is_rejected (test_phase3.Runner) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 33.953s
+
+OK

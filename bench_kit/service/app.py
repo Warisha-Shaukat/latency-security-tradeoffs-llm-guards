@@ -20,7 +20,8 @@ Environment variables
 
 Only for GUARD=bqg (Batched Quantized Guard, see service/bqg.py):
   BQG_BATCH            1 = micro-batching scheduler (default); 0 = one request at a time under a lock
-  BQG_INT8             1 = INT8 ONNX embedder (files from BQG_MODEL_DIR, default /app/models); 0 = baseline (default)
+  BQG_INT8             1 = ONNX embedder (files from BQG_MODEL_DIR, default /app/models); 0 = baseline (default)
+  BQG_ONNX_FILE        which ONNX model BQG_INT8=1 runs: minilm_int8.onnx (default) or minilm_fp32.onnx
   BATCH_WINDOW_MS      longest wait for more requests, from the oldest one's arrival (default 5)
   MAX_BATCH            most requests in one forward pass (default 8)
 

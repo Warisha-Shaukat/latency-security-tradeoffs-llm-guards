@@ -1,0 +1,111 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.bqg
+#1 transferring dockerfile: 1.48kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ragbench:latest
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.10-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.10-slim
+#3 DONE 2.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 80B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/5] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#6 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.1s done
+#6 DONE 0.1s
+
+#7 [build 1/3] FROM docker.io/library/ragbench:latest@sha256:476045fe996d39bc02be52b9748639525ee93cadf371a5cd9a7d48beba98daeb
+#7 resolve docker.io/library/ragbench:latest@sha256:476045fe996d39bc02be52b9748639525ee93cadf371a5cd9a7d48beba98daeb 0.1s done
+#7 CACHED
+
+#8 [stage-1 2/5] WORKDIR /app
+#8 CACHED
+
+#9 [internal] load build context
+#9 transferring context: 23.45MB 1.4s done
+#9 DONE 1.4s
+
+#10 [build 2/3] RUN pip install onnxruntime==1.23.2 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==25.12.19 protobuf==7.36.2
+#10 3.101 Collecting onnxruntime==1.23.2
+#10 4.075   Downloading onnxruntime-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (17.4 MB)
+#10 91.94      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.4/17.4 MB 2.0 MB/s eta 0:00:00
+#10 92.24 Collecting coloredlogs==15.0.1
+#10 92.41   Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+#10 92.44      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.0/46.0 kB 2.0 MB/s eta 0:00:00
+#10 92.70 Collecting humanfriendly==10.0
+#10 92.87   Downloading humanfriendly-10.0-py2.py3-none-any.whl (86 kB)
+#10 92.93      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.8/86.8 kB 1.7 MB/s eta 0:00:00
+#10 93.14 Collecting flatbuffers==25.12.19
+#10 93.32   Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+#10 95.15 Collecting protobuf==7.36.2
+#10 95.34   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+#10 95.44      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 3.6 MB/s eta 0:00:00
+#10 95.44 Requirement already satisfied: packaging in /usr/local/lib/python3.10/site-packages (from onnxruntime==1.23.2) (26.3)
+#10 95.44 Requirement already satisfied: numpy>=1.21.6 in /usr/local/lib/python3.10/site-packages (from onnxruntime==1.23.2) (2.2.6)
+#10 95.45 Requirement already satisfied: sympy in /usr/local/lib/python3.10/site-packages (from onnxruntime==1.23.2) (1.14.0)
+#10 95.48 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy->onnxruntime==1.23.2) (1.3.0)
+#10 96.66 Installing collected packages: flatbuffers, protobuf, humanfriendly, coloredlogs, onnxruntime
+#10 98.08 Successfully installed coloredlogs-15.0.1 flatbuffers-25.12.19 humanfriendly-10.0 onnxruntime-1.23.2 protobuf-7.36.2
+#10 98.08 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#10 98.93 
+#10 98.93 [notice] A new release of pip is available: 23.0.1 -> 26.3
+#10 98.93 [notice] To update, run: pip install --upgrade pip
+#10 DONE 99.2s
+
+#11 [build 3/3] RUN pip uninstall -y torch sentence-transformers transformers safetensors sympy mpmath networkx
+#11 0.594 Found existing installation: torch 2.14.1+cpu
+#11 2.545 Uninstalling torch-2.14.1+cpu:
+#11 16.54   Successfully uninstalled torch-2.14.1+cpu
+#11 16.89 Found existing installation: sentence-transformers 6.3.0
+#11 17.06 Uninstalling sentence-transformers-6.3.0:
+#11 17.36   Successfully uninstalled sentence-transformers-6.3.0
+#11 17.38 Found existing installation: transformers 5.20.2
+#11 19.79 Uninstalling transformers-5.20.2:
+#11 27.05   Successfully uninstalled transformers-5.20.2
+#11 27.21 Found existing installation: safetensors 0.8.0
+#11 27.21 Uninstalling safetensors-0.8.0:
+#11 27.23   Successfully uninstalled safetensors-0.8.0
+#11 27.23 Found existing installation: sympy 1.14.0
+#11 27.98 Uninstalling sympy-1.14.0:
+#11 32.83   Successfully uninstalled sympy-1.14.0
+#11 32.89 Found existing installation: mpmath 1.3.0
+#11 32.93 Uninstalling mpmath-1.3.0:
+#11 33.15   Successfully uninstalled mpmath-1.3.0
+#11 33.15 Found existing installation: networkx 3.4.2
+#11 33.37 Uninstalling networkx-3.4.2:
+#11 34.51   Successfully uninstalled networkx-3.4.2
+#11 34.55 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#11 DONE 34.7s
+
+#12 [stage-1 3/5] COPY --from=build /usr/local/lib/python3.10/site-packages /usr/local/lib/python3.10/site-packages
+#12 DONE 2.5s
+
+#13 [stage-1 4/5] COPY service /app/service
+#13 DONE 0.2s
+
+#14 [stage-1 5/5] COPY models/minilm_int8.onnx models/tokenizer.json /app/models/
+#14 DONE 0.2s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 25.8s done
+#15 exporting manifest sha256:cfba11750187edc21444700f4911286276083c9e2841d35e695ae60c3adebb91 0.0s done
+#15 exporting config sha256:de74845e61110fd6cf6ba842eea82b5bccb51c49ed45b015b551f62db3af4311 0.0s done
+#15 exporting attestation manifest sha256:81db8b4c2045fca9e660e122a8c770cb9677f0a4303d95d2f55286adc3f077f7
+#15 exporting attestation manifest sha256:81db8b4c2045fca9e660e122a8c770cb9677f0a4303d95d2f55286adc3f077f7 0.1s done
+#15 exporting manifest list sha256:f075ee0e98a423a35daeb080eb6c0964efb1a16c49d58f20ec882058d4d7395f 0.0s done
+#15 naming to docker.io/library/ragbench-bqg-int8:latest
+#15 naming to docker.io/library/ragbench-bqg-int8:latest done
+#15 unpacking to docker.io/library/ragbench-bqg-int8:latest
+#15 unpacking to docker.io/library/ragbench-bqg-int8:latest 6.0s done
+#15 DONE 32.1s
